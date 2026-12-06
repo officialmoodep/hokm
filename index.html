@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1a12">
+<title>حکم</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#0b1a12; --panel:#13251b; --panel2:#1a3226; --line:#ffffff1f; --txt:#f2f6f3; --mut:#9db3a5;
+  --us:#4aa3ff; --them:#ff7a59; --gold:#f5c451; --red:#d62f3a; --ok:#3ddc84;
+  --cw:56px;
+  --font: Vazirmatn, "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+}
+
+/* ───────── مدل‌های زمین (تم میز) ─────────
+   انتخاب با data-table روی <html> (سرور: cfg.table). هر مدل فقط متغیرها رو عوض می‌کنه.
+   --tb-1..3 رنگ زمین (مرکز→لبه) • --tb-rim/rim2 حاشیه • --tb-tex بافت • --tb-back1/2/l رنگ پشت ورق
+   --tb-low حلقه‌ی تایمرِ کم‌مونده • --tb-cut* افکت بریدن با حکم */
+:root,[data-table="green"]{
+  --bg:#0b1a12; --panel:#13251b; --panel2:#1a3226; --mut:#9db3a5;
+  --tb-bg:#08140e; --tb-glow:#1c4a33;
+  --tb-1:#23805a; --tb-2:#166042; --tb-3:#0c3a28; --tb-rim:#0a2a1c; --tb-rim2:#2f8a63;
+  --tb-tex:radial-gradient(#ffffff0d 1px,#0000 1.4px) 0 0/5px 5px;
+  --tb-back1:#2b4fa3; --tb-back2:#223f86; --tb-backl:#fff;
+  --tb-low:#ff5a5a; --tb-cut:#d83a46; --tb-cut2:#a3141f; --tb-cutr:#ff8c93; --tb-cutt:#fff;
+}
+[data-table="navy"]{
+  --bg:#0a1220; --panel:#121e36; --panel2:#1a2a4a; --mut:#9fb0cf;
+  --tb-bg:#070d19; --tb-glow:#1d3b72;
+  --tb-1:#2c5aa3; --tb-2:#1d3f78; --tb-3:#0f2249; --tb-rim:#08142e; --tb-rim2:#4a78c4;
+  --tb-tex:radial-gradient(#ffffff2e .8px,#0000 1.3px) 0 0/23px 23px,radial-gradient(#ffffff1c .8px,#0000 1.3px) 11px 13px/31px 31px;
+  --tb-back1:#b3303c; --tb-back2:#8e2430; --tb-backl:#fff;
+  --tb-low:#ff6b6b; --tb-cut:#d83a46; --tb-cut2:#a3141f; --tb-cutr:#ff8c93; --tb-cutt:#fff;
+}
+[data-table="royal"]{
+  --bg:#1a0a0e; --panel:#2c1218; --panel2:#3c1b23; --mut:#dcb8bd;
+  --tb-bg:#14070a; --tb-glow:#6b1a26;
+  --tb-1:#a8323f; --tb-2:#7d2030; --tb-3:#4d101c; --tb-rim:#2a0911; --tb-rim2:#d8a94a;
+  --tb-tex:repeating-linear-gradient(45deg,#f5c4511c 0 1px,#0000 1px 14px),repeating-linear-gradient(-45deg,#f5c4511c 0 1px,#0000 1px 14px);
+  --tb-back1:#1f3f86; --tb-back2:#172f66; --tb-backl:#f5c451;
+  --tb-low:#7fe9ff; --tb-cut:#1b1f3a; --tb-cut2:#0d1024; --tb-cutr:#7fe9ff; --tb-cutt:#ffe08a;
+}
+[data-table="wood"]{
+  --bg:#1a1008; --panel:#2a1b0f; --panel2:#3a2616; --mut:#d2b99c;
+  --tb-bg:#120a05; --tb-glow:#6b4220;
+  --tb-1:#946236; --tb-2:#7a4d27; --tb-3:#54331a; --tb-rim:#2f1b0b; --tb-rim2:#b98650;
+  --tb-tex:repeating-linear-gradient(90deg,#00000018 0 2px,#0000 2px 9px),repeating-linear-gradient(90deg,#ffffff0d 0 1px,#0000 1px 23px),repeating-linear-gradient(0deg,#0000000d 0 1px,#0000 1px 4px);
+  --tb-back1:#1f7a66; --tb-back2:#176050; --tb-backl:#fff;
+  --tb-low:#ffffff; --tb-cut:#d83a46; --tb-cut2:#a3141f; --tb-cutr:#ffe3e5; --tb-cutt:#fff;
+}
+[data-table="dark"]{
+  --bg:#0e1013; --panel:#1a1d22; --panel2:#262a31; --mut:#9fa8b3;
+  --tb-bg:#0a0b0d; --tb-glow:#2b3039;
+  --tb-1:#2f343c; --tb-2:#22262c; --tb-3:#14171b; --tb-rim:#07080a; --tb-rim2:#434a55;
+  --tb-tex:linear-gradient(#0000,#0000);
+  --tb-back1:#6a86b8; --tb-back2:#546f9e; --tb-backl:#fff;
+  --tb-low:#ff5a5a; --tb-cut:#d83a46; --tb-cut2:#a3141f; --tb-cutr:#ff8c93; --tb-cutt:#fff;
+}
+[data-table="plum"]{
+  --bg:#150c20; --panel:#221433; --panel2:#2f1d46; --mut:#bdaad9;
+  --tb-bg:#0f0817; --tb-glow:#4a2a78;
+  --tb-1:#5f3d8f; --tb-2:#46296e; --tb-3:#2c1a48; --tb-rim:#1a0e2e; --tb-rim2:#9a72d2;
+  --tb-tex:repeating-linear-gradient(135deg,#ffffff0d 0 2px,#0000 2px 10px);
+  --tb-back1:#d49a2a; --tb-back2:#b27d1c; --tb-backl:#fff;
+  --tb-low:#ff7a7a; --tb-cut:#d83a46; --tb-cut2:#a3141f; --tb-cutr:#ff8c93; --tb-cutt:#fff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:var(--font);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button{font-family:inherit;color:inherit;border:0;cursor:pointer}
+#app{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+.btn{background:var(--panel2);border-radius:14px;padding:12px 16px;font-size:15px;font-weight:700;transition:transform .08s,filter .15s}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:linear-gradient(180deg,#34c97a,#1f9d5c);color:#04170d;box-shadow:0 6px 18px #1f9d5c55}
+.btn.gold{background:linear-gradient(180deg,#ffd978,#e2a52c);color:#2b1c00}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:currentColor}
+
+/* ───────── خانه ───────── */
+#home{align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 30%,#1c4a33,#0b1a12 70%)}
+#home h1{font-size:44px;margin:0;letter-spacing:1px}
+#home p{color:var(--mut);margin:0 0 8px;max-width:320px;line-height:1.8}
+#home .row{display:flex;gap:8px;width:100%;max-width:320px}
+#home input{flex:1;min-width:0;background:#0006;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--txt);font:700 16px var(--font);text-align:center;text-transform:uppercase;letter-spacing:3px;outline:none;-webkit-user-select:text;user-select:text}
+.suits-deco{font-size:34px;letter-spacing:10px;opacity:.9}
+.suits-deco .r{color:#ff5a64}
+
+/* ───────── لابی ───────── */
+#lobby{padding:14px 14px 18px;gap:12px;background:radial-gradient(circle at 50% 0,var(--tb-glow),var(--bg) 60%);overflow:auto}
+.lb-head{display:flex;align-items:center;justify-content:space-between}
+.lb-head h2{margin:0;font-size:22px}
+.code{background:#0006;border:1px dashed var(--gold);color:var(--gold);padding:5px 12px;border-radius:10px;font:800 15px ui-monospace,Menlo,monospace;letter-spacing:3px}
+.lb-share{display:flex;gap:8px}.lb-share .btn{flex:1}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px;direction:rtl}
+.team{background:var(--panel);border-radius:18px;padding:10px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.team h3{margin:0;font-size:14px;display:flex;align-items:center;gap:6px}
+.team.a h3{color:var(--us)}.team.b h3{color:var(--them)}
+.slot{background:#0004;border-radius:14px;min-height:92px;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;text-align:center}
+.slot .x{position:absolute;top:4px;inset-inline-start:4px;background:#ff5a6433;color:#ff8c93;width:24px;height:24px;border-radius:50%;font-size:12px}
+.slot .tags{font-size:11px;color:var(--mut)}
+.slot .tags b{color:var(--gold)}
+.slot .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.slot .empty{color:var(--mut);font-size:13px}
+.slot.pk{outline:2px solid var(--gold);background:#f5c45122}
+.cfg .note{color:var(--mut);font-size:12px;line-height:1.7;margin-top:-4px}
+.av{width:44px;height:44px;border-radius:50%;background:var(--c,#456);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;position:relative;flex:none;box-shadow:0 2px 8px #0006}
+.av .dot{position:absolute;bottom:-1px;inset-inline-end:-1px;width:12px;height:12px;border-radius:50%;background:#6b7a70;border:2px solid var(--panel)}
+.av .dot.on{background:var(--ok)}
+.nm{font-weight:700;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
+.cfg{background:var(--panel);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.cfg .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+.cfg .r>span{min-width:92px;color:var(--mut)}
+.chip{background:#0005;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.chip.sel{background:var(--gold);color:#2b1c00;border-color:var(--gold)}
+.chip:disabled{cursor:default}
+/* انتخاب زمین در لابی: مینی‌پیش‌نمایش هر مدل */
+.cfg .tchips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tchip{background:#0005;border:2px solid var(--line);border-radius:14px;padding:6px 6px 7px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--txt);min-width:0}
+.tchip.sel{border-color:var(--gold);background:#f5c45126;color:var(--gold)}
+.tchip:disabled{cursor:default}
+.tchip .tn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tp{display:block;position:relative;width:100%;height:40px;border-radius:9px;border:3px solid var(--tb-rim);background:radial-gradient(ellipse at 50% 45%,var(--tb-1) 0%,var(--tb-2) 55%,var(--tb-3) 100%);box-shadow:inset 0 0 0 1px var(--tb-rim2);overflow:hidden;direction:ltr}
+.tp::before{content:"";position:absolute;inset:0;background:var(--tb-tex)}
+.tp i{position:absolute;left:50%;top:50%;width:14px;height:19px;margin:-9.5px 0 0 -7px;border-radius:3px;border:1px solid var(--tb-backl);background:repeating-linear-gradient(45deg,var(--tb-back1),var(--tb-back1) 2px,var(--tb-back2) 2px,var(--tb-back2) 4px);transform:rotate(-8deg);box-shadow:0 1px 3px #0009}
+.tp b{position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;border:2px solid var(--tc);background:#0007;box-shadow:0 0 0 1px #000a}
+.tp b.u{left:6px;--tc:var(--us)}.tp b.o{right:6px;--tc:var(--them)}
+.lb-act{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.hint{color:var(--mut);font-size:13px;text-align:center;line-height:1.8}
+
+/* ───────── بازی ───────── */
+#game{background:var(--tb-bg)}
+#hud{display:flex;align-items:stretch;gap:8px;padding:8px 10px 6px;direction:rtl}
+.score{display:flex;gap:6px;flex:1}
+.sc{flex:1;background:var(--panel);border-radius:12px;padding:5px 9px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--c);min-width:0}
+.sc.us{--c:var(--us)}.sc.them{--c:var(--them)}
+.sc .l{font-size:11px;color:var(--mut);display:flex;flex-direction:column;line-height:1.3}
+.sc .l b{color:var(--c);font-size:12px}
+.sc .p{font:800 24px var(--font);line-height:1}
+.sc .tk{font-size:12px;background:#0006;border-radius:8px;padding:2px 7px;margin-inline-start:6px}
+#trump{width:54px;background:var(--panel);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--mut);gap:1px}
+#trump .su{font-size:26px}#trump .su.red{color:#ff5a64}
+.ib{width:38px;background:var(--panel);border-radius:12px;font-size:18px;position:relative}
+.ib .badge{position:absolute;top:-3px;inset-inline-start:-3px;background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:1px 5px;display:none}
+#table{position:relative;flex:1;min-height:0;margin:0 8px;border-radius:26px;border:4px solid var(--tb-rim);background:radial-gradient(ellipse at 50% 45%,var(--tb-1) 0%,var(--tb-2) 50%,var(--tb-3) 100%);box-shadow:inset 0 0 0 2px var(--tb-rim2),inset 0 0 60px #00000066,0 0 0 1px #0008;direction:ltr;overflow:hidden}
+#table::before{content:"";position:absolute;inset:0;background:var(--tb-tex);pointer-events:none;z-index:0}
+.seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;width:92px;z-index:3}
+.seat.p0{bottom:4px;left:50%;transform:translateX(-50%);flex-direction:row;width:auto;gap:8px;background:#0005;border-radius:999px;padding:3px 12px 3px 4px}
+.seat.p1{right:4px;top:50%;transform:translateY(-58%)}
+.seat.p2{top:6px;left:50%;transform:translateX(-50%)}
+.seat.p3{left:4px;top:50%;transform:translateY(-58%)}
+.seat .av{width:46px;height:46px;border:3px solid var(--tc,#fff3);box-shadow:0 0 0 2px #000b,0 2px 8px #0006}
+.seat.p0 .av{width:34px;height:34px;font-size:14px;border-width:2px}
+.seat.us{--tc:var(--us)}.seat.them{--tc:var(--them)}
+.seat .nm{font-size:12px;background:#0006;border-radius:8px;padding:1px 8px;max-width:92px;direction:rtl}
+.seat.p0 .nm{background:none;font-size:13px;max-width:130px}
+.seat .crown{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:17px;filter:drop-shadow(0 1px 2px #000)}
+.seat.p0 .crown{top:-12px;left:18px}
+.seat .cnt{font-size:11px;color:#dff;display:flex;align-items:center;gap:3px;direction:ltr}
+.seat .cnt i{width:12px;height:17px;border-radius:3px;background:repeating-linear-gradient(45deg,var(--tb-back1),var(--tb-back1) 3px,var(--tb-back2) 3px,var(--tb-back2) 6px);border:1px solid var(--tb-backl)}
+.seat .tag{position:absolute;top:30px;inset-inline-end:2px;font-size:11px;background:#000a;border-radius:7px;padding:0 4px}
+.seat.p0 .tag{top:-4px;inset-inline-end:-6px}
+.seat.turn .av{animation:pulse 1.1s infinite;box-shadow:0 0 0 2px #000b,0 0 0 4px #fff8,0 0 18px 4px var(--gold)}
+.seat.turn .av::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(var(--gold) var(--p,100%),#0000 0);-webkit-mask:radial-gradient(circle,#0000 calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(circle,#0000 calc(100% - 4px),#000 calc(100% - 3px));filter:drop-shadow(0 0 1.5px #000)}
+.seat.turn .av.low::after{background:conic-gradient(var(--tb-low) var(--p,100%),#0000 0)}
+.seat .secs{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;background:#000b;border-radius:7px;padding:0 5px;display:none}
+.seat.turn .secs.show{display:block}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.bub{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#fff;color:#111;border-radius:12px;padding:5px 10px;font-size:13px;font-weight:700;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis;direction:rtl;animation:bub 4.2s forwards;z-index:9;box-shadow:0 4px 14px #0007}
+.seat.p3 .bub{left:0;transform:none}.seat.p1 .bub{left:auto;right:0;transform:none}.seat.p2 .bub{bottom:auto;top:100%}
+@keyframes bub{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}8%{opacity:1;transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0}}
+.seat.p3 .bub,.seat.p1 .bub{animation-name:bub2}
+@keyframes bub2{0%{opacity:0;transform:scale(.8)}8%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0}}
+#center{position:absolute;left:50%;top:46%;width:min(72vw,280px);height:150px;transform:translate(-50%,-50%);--cw:54px}
+/* ورق‌ها وسط میز روی هم می‌افتن (آبشاری) طوری که گوشه‌ی هر ورق دیده بشه؛ هر ورق از سمت صاحبش می‌پره وسط */
+.pc{position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:5/7;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r));z-index:var(--z)}
+.pc .card{width:100%;height:100%;box-shadow:0 4px 12px #000a}
+.pc.tr .card{box-shadow:0 0 0 2px #f5c451aa,0 4px 12px #000a}
+.pc .who{position:absolute;left:-8px;bottom:-10px;width:calc(var(--cw)*.44);height:calc(var(--cw)*.44);border-radius:50%;background:var(--c,#456);border:2px solid var(--tc,#fff);font:800 calc(var(--cw)*.23) var(--font);display:flex;align-items:center;justify-content:center;color:#fff;z-index:3;box-shadow:0 1px 5px #000b;direction:rtl}
+.pc.in0 .card{animation:in0 .3s cubic-bezier(.2,.8,.3,1)}.pc.in1 .card{animation:in1 .3s cubic-bezier(.2,.8,.3,1)}.pc.in2 .card{animation:in2 .3s cubic-bezier(.2,.8,.3,1)}.pc.in3 .card{animation:in3 .3s cubic-bezier(.2,.8,.3,1)}
+@keyframes in0{from{transform:translateY(170px) scale(1.25);opacity:.4}}
+@keyframes in1{from{transform:translateX(170px) scale(.8);opacity:.4}}
+@keyframes in2{from{transform:translateY(-170px) scale(.8);opacity:.4}}
+@keyframes in3{from{transform:translateX(-170px) scale(.8);opacity:.4}}
+.pc.win{z-index:20!important}
+.pc.win .card{box-shadow:0 0 0 3px var(--gold),0 0 22px 6px #f5c451aa;transform:scale(1.1)}
+.pc.sw0 .card{transition:transform .36s ease-in,opacity .36s;transform:translateY(200px) scale(.5);opacity:0}
+.pc.sw1 .card{transition:transform .36s ease-in,opacity .36s;transform:translateX(200px) scale(.5);opacity:0}
+.pc.sw2 .card{transition:transform .36s ease-in,opacity .36s;transform:translateY(-200px) scale(.5);opacity:0}
+.pc.sw3 .card{transition:transform .36s ease-in,opacity .36s;transform:translateX(-200px) scale(.5);opacity:0}
+/* بریدن با حکم: برخورد، حلقه‌ی ضربه، جرقه، لرزش میز و بنر */
+.pc.cut{z-index:30!important}
+.pc.cut .card{animation:slam .55s cubic-bezier(.2,.9,.3,1.2)!important;box-shadow:0 0 0 3px var(--tb-cutr),0 0 28px 9px var(--tb-cutr)}
+@keyframes slam{0%{transform:scale(2.6) rotate(-16deg);opacity:0}45%{transform:scale(.88) rotate(3deg);opacity:1}72%{transform:scale(1.1)}100%{transform:scale(1)}}
+.pc.cut::after{content:"";position:absolute;left:50%;top:50%;width:var(--cw);height:var(--cw);margin:calc(var(--cw)/-2);border-radius:50%;border:4px solid var(--tb-cutr);animation:ring .65s ease-out forwards;pointer-events:none}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(3.6);opacity:0}}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--sc);z-index:25;animation:spark .7s ease-out forwards;pointer-events:none}
+@keyframes spark{to{transform:translate(var(--sx),var(--sy)) scale(.2);opacity:0}}
+#table.shake{animation:tshake .4s}
+@keyframes tshake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(3px,3px)}}
+.cutb{position:absolute;left:50%;top:13%;transform:translateX(-50%);background:linear-gradient(180deg,var(--tb-cut),var(--tb-cut2));color:var(--tb-cutt);font-weight:800;font-size:18px;padding:7px 18px;border-radius:999px;z-index:40;box-shadow:0 6px 20px #000a,0 0 0 3px var(--tb-cutr);animation:cutb 1.8s forwards;white-space:nowrap;direction:rtl;pointer-events:none}
+@keyframes cutb{0%{opacity:0;transform:translateX(-50%) scale(.4) rotate(-6deg)}12%{opacity:1;transform:translateX(-50%) scale(1.15) rotate(2deg)}22%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-14px)}}
+#status{text-align:center;font-size:14px;font-weight:700;min-height:26px;padding:4px 10px 0;color:#d8efe2;direction:rtl}
+#status.me{color:var(--gold);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.55}}
+#mine{padding:0 6px 8px;direction:ltr}
+#hand{display:flex;justify-content:center;height:calc(var(--cw)*1.4 + 20px);align-items:flex-end;padding-top:18px}
+.autoBar{display:none;background:#ff9f1a;color:#2b1700;padding:8px 12px;text-align:center;font-weight:800;font-size:13px;direction:rtl}
+.autoBar.on{display:flex;justify-content:space-between;align-items:center;gap:8px}
+
+/* ───────── ورق ───────── */
+.card{width:var(--cw);aspect-ratio:5/7;background:linear-gradient(160deg,#fff,#f3f1ea);border-radius:calc(var(--cw)*.12);position:relative;color:#16181c;box-shadow:0 2px 6px #0007;border:1px solid #0003;flex:none;direction:ltr;font-family:Arial,Helvetica,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+.card.red{color:var(--red)}
+.card i{position:absolute;z-index:2;font-style:normal;display:flex;flex-direction:column;align-items:center;line-height:1;width:calc(var(--cw)*.24);gap:calc(var(--cw)*.02)}
+.card i b{font-size:calc(var(--cw)*.21);font-weight:800;line-height:1}
+.card i b.t{letter-spacing:-.09em;padding-right:.09em}
+.card i svg.su{width:calc(var(--cw)*.17);height:calc(var(--cw)*.17)}
+.card .tl{top:4%;left:2.5%}.card .br{bottom:4%;right:2.5%;transform:rotate(180deg)}
+.card .pips{position:absolute;left:34%;width:32%;top:15%;height:70%}
+.card svg.pp{position:absolute;width:calc(var(--cw)*.22);height:calc(var(--cw)*.22);transform:translate(-50%,-50%);fill:currentColor}
+.card svg.pp.f{transform:translate(-50%,-50%) rotate(180deg)}
+.card .fr{position:absolute;left:24%;width:52%;top:25.2%;height:49.6%;box-sizing:border-box;border:calc(var(--cw)*.022) solid #e2a52c;border-radius:calc(var(--cw)*.06);background:linear-gradient(#fffbee,#fbecc8);overflow:hidden}
+.card .fr svg{width:100%;height:100%;display:block}
+.card svg.fs{position:absolute;left:50%;width:calc(var(--cw)*.16);height:calc(var(--cw)*.16);fill:currentColor;transform:translateX(-50%)}
+.card svg.fs.a{top:9%}.card svg.fs.b{bottom:9%;transform:translateX(-50%) rotate(180deg)}
+.card svg.ac{position:absolute;left:50%;top:50%;width:calc(var(--cw)*.74);height:calc(var(--cw)*.74);transform:translate(-50%,-50%)}
+.card.ace{background:linear-gradient(160deg,#fff,#f7f1e0)}
+#hand .card{transition:transform .14s,filter .15s;cursor:pointer}
+#hand .card.ok{box-shadow:0 0 0 2px #3ddc8488,0 2px 6px #0007}
+#hand .card.dim{filter:brightness(.55) saturate(.6)}
+#hand .card.sel{transform:translateY(-22px)}
+#hand .card.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.back{background:repeating-linear-gradient(45deg,var(--tb-back1),var(--tb-back1) 4px,var(--tb-back2) 4px,var(--tb-back2) 8px);border:2px solid var(--tb-backl)}
+
+/* ───────── پنجره‌ها ───────── */
+.ov{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:50;padding:18px;backdrop-filter:blur(3px)}
+.ov.on{display:flex}
+.modal{background:var(--panel);border-radius:22px;padding:18px;width:100%;max-width:360px;max-height:86vh;overflow:auto;border:1px solid var(--line);text-align:center;animation:pop .22s ease-out;direction:rtl}
+@keyframes pop{from{transform:scale(.88);opacity:0}}
+.modal h3{margin:0 0 6px;font-size:20px}
+.modal .big{font-size:42px;margin:4px 0}
+.modal p{color:var(--mut);line-height:1.9;margin:6px 0;font-size:14px}
+.modal .row{display:flex;gap:8px;margin-top:12px}.modal .row .btn{flex:1}
+.modal ul{text-align:right;color:#cfe3d6;line-height:2;font-size:13.5px;padding-inline-start:18px;margin:8px 0}
+.res-sc{display:flex;justify-content:center;gap:18px;font-size:30px;font-weight:800;margin:8px 0}
+.res-sc span:first-child{color:var(--us)}.res-sc span:last-child{color:var(--them)}
+.sheet{background:var(--panel);border-radius:18px;margin:0 8px 6px;padding:10px 12px 12px;display:none;border:1px solid var(--gold);text-align:center;animation:up .25s ease-out;direction:rtl;box-shadow:0 0 18px #f5c45144}
+.sheet.on{display:block}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.suitpick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.suitpick button{background:#fff;border-radius:14px;padding:6px 0;font-size:30px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#16181c}
+.suitpick button.red{color:var(--red)}
+.suitpick button small{font-size:12px;color:#556;font-weight:700}
+.suitpick button:active{transform:scale(.94)}
+.ace-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0;--cw:42px}
+.ace-row .it{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mut);max-width:56px;animation:pop .2s}
+.ace-row .it.win .card{box-shadow:0 0 0 3px var(--gold),0 0 18px #f5c451aa}
+.chatq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.chatq button{background:#0005;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px}
+.chatq.em button{font-size:22px;padding:4px 10px}
+.chatin{display:flex;gap:6px}
+.chatin input{flex:1;min-width:0;background:#0006;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt);font:600 15px var(--font);outline:none;-webkit-user-select:text;user-select:text}
+.menu button{display:block;width:100%;text-align:right;background:var(--panel2);border-radius:12px;padding:12px 14px;margin:6px 0;font-size:15px;font-weight:700}
+.menu button.danger{color:#ff8c93}
+.lt-row{position:relative;width:250px;height:140px;margin:10px auto;--cw:54px}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000d;color:#fff;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s;max-width:88vw;text-align:center;direction:rtl}
+#toast.on{opacity:1}
+#net{position:fixed;top:env(safe-area-inset-top);left:0;right:0;background:#c0392b;color:#fff;text-align:center;font-size:12px;padding:3px;z-index:99;display:none}
+.cf{position:fixed;top:-12px;width:9px;height:14px;z-index:120;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media (max-height:640px){#center{--cw:44px}.seat .av{width:38px;height:38px}}
+@media (max-width:340px){#hud{gap:4px;padding:6px 6px 4px}.ib{width:32px;font-size:16px}#trump{width:42px}.sc{padding:4px 6px}.sc .p{font-size:20px}.sc .tk{margin-inline-start:3px;padding:2px 5px}#center{--cw:40px}.seat{width:70px}.seat .nm{max-width:70px}}
+@media (max-height:420px){#center{--cw:30px}.seat .av{width:30px;height:30px;border-width:2px}.seat .nm{font-size:10px}.seat.p0 .av{width:26px;height:26px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-H" viewBox="0 0 24 24"><path d="M12 21.6C4.6 15.4 2 12 2 8.3 2 5.3 4.3 3 7.1 3c2 0 3.8 1.1 4.9 3 1.1-1.9 2.9-3 4.9-3C19.700 3 22 5.300 22 8.300c0 3.700-2.600 7.100-10 13.300z"/></symbol>
+  <symbol id="s-D" viewBox="0 0 24 24"><path d="M12 1.500l8.300 10.500L12 22.500 3.700 12z"/></symbol>
+  <symbol id="s-S" viewBox="0 0 24 24"><path d="M12 1.500C8.200 7 3 10.200 3 14.400c0 2.600 2 4.400 4.400 4.400 1.700 0 3-.8 3.900-2.100-.1 2-.7 3.600-2.200 4.900h6c-1.500-1.300-2.100-2.900-2.200-4.900.9 1.300 2.200 2.100 3.900 2.100 2.400 0 4.400-1.800 4.400-4.400C21 10.200 15.800 7 12 1.500z"/></symbol>
+  <symbol id="s-C" viewBox="0 0 24 24"><path d="M12 2a4.300 4.300 0 0 0-3.400 6.900A4.400 4.400 0 1 0 10.500 16c-.1 2-.7 3.700-2.200 5h7.400c-1.500-1.300-2.100-3-2.200-5a4.400 4.400 0 1 0 1.900-7.100A4.300 4.300 0 0 0 12 2z"/></symbol>
+  <!-- نقاشی‌های ورق‌های تصویری (اصل و اختصاصی): شاه، بی‌بی، سرباز؛ رنگ لباس = رنگ خال -->
+  <symbol id="f-K" viewBox="0 0 30 40">
+    <path d="M2 40C2 31 8 27.500 15 27.500S28 31 28 40Z" fill="currentColor"/>
+    <path d="M11 28l4 5.500 4-5.500" fill="#fff" opacity=".92"/>
+    <path d="M13.500 33.500h3M13.500 36.500h3" stroke="#f5c451" stroke-width="1.100" stroke-linecap="round"/>
+    <ellipse cx="15" cy="18.500" rx="6.200" ry="7.500" fill="#f6d9b8" stroke="#0004" stroke-width=".5"/>
+    <path d="M8.800 19.500C9 29.500 21 29.500 21.200 19.500 19.500 24 10.500 24 8.800 19.500Z" fill="#3a2a20"/>
+    <path d="M11.300 22q3.700-2 7.400 0q-3.700 1.200-7.400 0Z" fill="#3a2a20"/>
+    <circle cx="12.300" cy="17.300" r=".85" fill="#222"/><circle cx="17.700" cy="17.300" r=".85" fill="#222"/>
+    <path d="M8.500 12.500L7 3.200l4.700 4.600L15 1l3.300 6.800L23 3.200l-1.500 9.300Z" fill="#f5c451" stroke="#8a5a00" stroke-width=".7" stroke-linejoin="round"/>
+    <circle cx="15" cy="9.200" r="1.200" fill="#d62f3a"/><circle cx="11.300" cy="10.600" r=".75" fill="#4aa3ff"/><circle cx="18.700" cy="10.600" r=".75" fill="#4aa3ff"/>
+  </symbol>
+  <symbol id="f-Q" viewBox="0 0 30 40">
+    <path d="M7.500 13C3 22.500 4.200 31.500 8.500 34.500L21.500 34.500C25.800 31.500 27 22.500 22.500 13Z" fill="#4a2d1a"/>
+    <path d="M3 40C3 32 8.500 29 15 29S27 32 27 40Z" fill="currentColor"/>
+    <path d="M9.800 30.800q5.200 4.200 10.400 0" fill="none" stroke="#f5c451" stroke-width="1.300" stroke-dasharray="1.300 1"/>
+    <ellipse cx="15" cy="19.500" rx="5.800" ry="7.200" fill="#f6d9b8" stroke="#0004" stroke-width=".5"/>
+    <path d="M9.200 16C12 11.800 18 11.800 20.800 16 17 14.300 13 14.300 9.200 16Z" fill="#4a2d1a"/>
+    <circle cx="12.500" cy="18.800" r=".85" fill="#222"/><circle cx="17.500" cy="18.800" r=".85" fill="#222"/>
+    <path d="M12.800 23.500q2.200 1.800 4.400 0q-2.200.7-4.400 0Z" fill="#c8323c"/>
+    <path d="M9.500 12.500L8.800 5.200l3.400 3.400L15 3.800l2.800 4.800 3.400-3.400-.7 7.300Z" fill="#f5c451" stroke="#8a5a00" stroke-width=".7" stroke-linejoin="round"/>
+    <circle cx="8.800" cy="4.800" r=".95" fill="#fff" stroke="#8a5a00" stroke-width=".3"/><circle cx="15" cy="3.300" r=".95" fill="#fff" stroke="#8a5a00" stroke-width=".3"/><circle cx="21.200" cy="4.800" r=".95" fill="#fff" stroke="#8a5a00" stroke-width=".3"/>
+    <circle cx="15" cy="9.800" r="1" fill="#d62f3a"/>
+  </symbol>
+  <symbol id="f-J" viewBox="0 0 30 40">
+    <path d="M2.500 40C2.500 31.500 8.500 28 15 28S27.500 31.500 27.500 40Z" fill="currentColor"/>
+    <path d="M10.500 28.500L15 34l4.500-5.500" fill="#fff" opacity=".92"/><path d="M15 34v6" stroke="#f5c451" stroke-width="1.100"/>
+    <path d="M8.300 13.500L8 23l2.600-3.200-1-6.300Z M21.700 13.500L22 23l-2.600-3.200 1-6.300Z" fill="#6b4a2a"/>
+    <ellipse cx="15" cy="19.200" rx="5.800" ry="7" fill="#f6d9b8" stroke="#0004" stroke-width=".5"/>
+    <circle cx="12.500" cy="18.500" r=".85" fill="#222"/><circle cx="17.500" cy="18.500" r=".85" fill="#222"/>
+    <path d="M13 23.200q2 1.200 4 0" fill="none" stroke="#9a3b3b" stroke-width=".8" stroke-linecap="round"/>
+    <path d="M6.800 13.200C5.500 6.200 11.500 3.500 17 4.500S25.500 8.300 23.200 13.200C20 11.400 10 11.400 6.800 13.200Z" fill="currentColor" stroke="#0006" stroke-width=".5"/>
+    <path d="M7 12.700C10 10.900 20 10.900 23 12.700" fill="none" stroke="#f5c451" stroke-width="1.400"/>
+    <path d="M19 6.200C22.500-1.500 29.200 1.800 26.300 9.300 25 6 22 5 19 6.200Z" fill="#f5c451" stroke="#8a5a00" stroke-width=".5"/>
+  </symbol>
+</svg>
+
+<div id="app">
+  <div id="net">اتصال قطع شد؛ در حال تلاش دوباره…</div>
+
+  <!-- خانه -->
+  <section id="home" class="screen">
+    <div class="suits-deco"><span>♠</span><span class="r">♥</span><span>♣</span><span class="r">♦</span></div>
+    <h1>حکم</h1>
+    <p>بازی چهارنفره‌ی دو تیمه؛ با دوستات یا با ربات‌ها.<br>یه میز بساز و لینکش رو بفرست!</p>
+    <button class="btn pri" id="hCreate" style="width:100%;max-width:320px">🃏 ساخت میز جدید</button>
+    <div class="row"><input id="hCode" maxlength="8" placeholder="کد میز" autocomplete="off"><button class="btn" id="hJoin">ورود</button></div>
+    <button class="btn ghost sm" id="hRules">📖 قوانین بازی</button>
+  </section>
+
+  <!-- لابی -->
+  <section id="lobby" class="screen">
+    <div class="lb-head"><h2>🃏 میز حکم</h2><div class="code" id="lbCode">------</div></div>
+    <div class="lb-share"><button class="btn gold" id="lbShare">📨 دعوت دوستان</button><button class="btn" id="lbCopy">🔗 کپی لینک</button></div>
+    <div class="teams">
+      <div class="team a"><h3>🔵 تیم ۱</h3><div class="slot" data-s="0"></div><div class="slot" data-s="2"></div></div>
+      <div class="team b"><h3>🔴 تیم ۲</h3><div class="slot" data-s="1"></div><div class="slot" data-s="3"></div></div>
+    </div>
+    <div class="hint" id="lbHint"></div>
+    <div class="cfg" id="lbCfg"></div>
+    <div class="lb-act" id="lbAct"></div>
+  </section>
+
+  <!-- بازی -->
+  <section id="game" class="screen">
+    <div class="autoBar" id="autoBar"><span>🤖 ربات جای تو بازی می‌کرد</span><button class="btn sm gold" id="btnBack">برگشتم</button></div>
+    <div id="hud">
+      <div class="score">
+        <div class="sc us"><div class="l"><b>ما</b><span id="rnd"></span></div><div style="display:flex;align-items:center"><span class="p" id="scUs">0</span><span class="tk" id="tkUs">0</span></div></div>
+        <div class="sc them"><div class="l"><b>آنها</b><span id="tgt"></span></div><div style="display:flex;align-items:center"><span class="p" id="scThem">0</span><span class="tk" id="tkThem">0</span></div></div>
+      </div>
+      <div id="trump"><span>حکم</span><span id="trumpSu">—</span></div>
+      <button class="ib" id="bLast" title="دست قبل">🕘</button>
+      <button class="ib" id="bChat">💬<span class="badge" id="chatBadge">0</span></button>
+      <button class="ib" id="bMenu">☰</button>
+    </div>
+    <div id="table">
+      <div id="center"></div>
+    </div>
+    <div id="status"></div>
+    <div class="sheet" id="trumpSheet"><b>حاکمی! با ۵ ورقت حکم رو انتخاب کن 👑</b><div class="suitpick" id="suitPick"></div></div>
+    <div id="mine"><div id="hand"></div></div>
+  </section>
+
+  <!-- پنجره‌ها -->
+  <div class="ov" id="ovAce"><div class="modal"><h3>🎴 قرعه‌ی حاکم</h3><p>ورق‌ها یکی‌یکی پخش می‌شن؛ هر کی اول آس گرفت، حاکمه.</p><div class="ace-row" id="aceRow"></div><div id="aceWho" style="font-weight:800;font-size:17px;min-height:26px"></div></div></div>
+  <div class="ov" id="ovRound"><div class="modal" id="roundBox"></div></div>
+  <div class="ov" id="ovLast"><div class="modal"><h3>🕘 دستِ قبل</h3><div class="lt-row" id="ltRow"></div><p id="ltWho"></p><button class="btn" id="ltClose" style="width:100%">بستن</button></div></div>
+  <div class="ov" id="ovChat"><div class="modal"><h3>💬 گفتگو</h3><div class="chatq em" id="chEm"></div><div class="chatq" id="chPh"></div><div class="chatin"><input id="chIn" maxlength="60" placeholder="پیام کوتاه…"><button class="btn pri sm" id="chSend">ارسال</button></div><button class="btn ghost sm" id="chClose" style="margin-top:10px;width:100%">بستن</button></div></div>
+  <div class="ov" id="ovMenu"><div class="modal menu" id="menuBox"></div></div>
+  <div class="ov" id="ovRules"><div class="modal"><h3>📖 قوانین حکم</h3>
+    <ul>
+      <li>چهار نفر، دو تیم؛ هم‌تیمی‌ها روبه‌روی هم می‌شینن.</li>
+      <li>اول ۵ ورق به هر نفر می‌رسه؛ <b>حاکم</b> با دیدن همون ۵ ورق «حکم» (خال برنده) رو می‌گه، بعد بقیه‌ی ورق‌ها پخش می‌شه (۱۳ تا).</li>
+      <li>حاکم اولین دست رو شروع می‌کنه؛ هر کس باید <b>هم‌خال</b> بیاره؛ نداشت هر ورقی (حتی حکم) می‌تونه بزنه.</li>
+      <li>بالاترین ورقِ هم‌خال می‌بره، مگر اینکه کسی حکم بزنه؛ بالاترین حکم می‌بره. برنده‌ی دست، دست بعد رو شروع می‌کنه.</li>
+      <li>اولین تیمی که <b>۷ دست</b> ببره، دور رو می‌بره: ۱ امتیاز • «کوت» (۷ به ۰): ۲ امتیاز • «حاکم‌کوت» (تیم حاکم ۷ به ۰ ببازه): ۳ امتیاز.</li>
+      <li>اگه تیم حاکم ببره، حاکم همونه؛ اگه ببازه، حاکمی به نفر بعدی می‌رسه.</li>
+      <li>تیمی که به امتیاز هدف برسه، برنده‌ی بازیه.</li>
+    </ul><button class="btn" id="rlClose" style="width:100%">فهمیدم</button></div></div>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ═══════════ تنظیم: آدرس تابع ربات روی Supabase (بدون اسلش آخر). مثال:
+   https://abcdxyz.supabase.co/functions/v1/telegram-bot ═══════════ */
+const FUNCTION_URL = "https://hqsjoolraxqftnzypyuz.supabase.co/functions/v1/telegram-bot";
+
+const Q = new URLSearchParams(location.search);
+const DEV = Q.get("dev"); // فقط برای تست محلی؛ سرور واقعی هدر dev رو رد می‌کنه
+const API = ((DEV && Q.get("api")) || FUNCTION_URL).replace(/\/+$/, "") + "/hk/";
+const tg = window.Telegram && window.Telegram.WebApp;
+try { tg && tg.ready(); tg && tg.expand(); tg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); tg && tg.setHeaderColor && tg.setHeaderColor("#0b1a12"); tg && tg.setBackgroundColor && tg.setBackgroundColor("#0b1a12"); } catch (e) {}
+
+function tgInit() {
+  if (DEV) return "dev:" + DEV.split(":")[0] + ":" + encodeURIComponent(DEV.split(":")[1] || "تست");
+  if (tg && tg.initData) return tg.initData;
+  try { return new URLSearchParams(location.hash.slice(1)).get("tgWebAppData") || ""; } catch (e) { return ""; }
+}
+function startCode() {
+  let c = Q.get("c") || "";
+  try {
+    const sp = new URLSearchParams(tgInit()).get("start_param") || new URLSearchParams(location.hash.slice(1)).get("tgWebAppStartParam") || (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "";
+    if (sp) c = sp;
+  } catch (e) {}
+  return c.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+}
+
+/* ═══════════ ابزارها ═══════════ */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const SYM = { S: "♠", H: "♥", D: "♦", C: "♣" }, SNAME = { S: "پیک", H: "دل", D: "خشت", C: "گشنیز" };
+const isRed = (s) => s === "H" || s === "D";
+const suitSvg = (s, cls) => '<svg class="su ' + (cls || "") + '"><use href="#s-' + s + '"/></svg>';
+const rankLab = (r) => (r <= 10 ? String(r) : { 11: "J", 12: "Q", 13: "K", 14: "A" }[r]);
+const fa = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+const hue = (u) => (Math.abs(((u | 0) * 2654435761) | 0) % 360);
+const initial = (n) => ([...String(n || "؟")][0] || "؟");
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const ERR = {
+  auth: "نشست منقضی شده؛ بازی رو دوباره از داخل ربات باز کن", no_room: "این میز پیدا نشد (شاید بسته شده)", full: "میز پر است",
+  not_host: "فقط میزبان می‌تونه", turn: "نوبت تو نیست", follow: "باید هم‌خال بیاری", nocard: "این ورق دست تو نیست", bad: "درخواست نامعتبر",
+  need_players: "چهار نفر لازمه", lobby_only: "فقط قبل از شروع ممکنه", closed: "این میز بسته شده", rate: "یواش‌تر! چند لحظه صبر کن",
+  too_many: "چند میز باز داری؛ اول یکی رو ببند", not_seated: "تو سر این میز نیستی", server: "خطای سرور؛ دوباره امتحان کن",
+};
+let toastT;
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("on"), 2300); }
+function haptic(k) { try { tg && tg.HapticFeedback && (k === "ok" ? tg.HapticFeedback.notificationOccurred("success") : tg.HapticFeedback.impactOccurred(k || "light")); } catch (e) {} }
+
+/* ═══════════ صدا (همه با WebAudio ساخته می‌شن؛ بدون فایل خارجی) ═══════════
+   • AudioContext فقط داخل ژستِ کاربر باز می‌شه (iOS)؛ تا قبل از اون صداها دور ریخته می‌شن (نه صف) تا با باز شدن، یهو پشت‌هم پخش نشن.
+   • کلید «صدا» (soundOn) روی همه‌ی صداها اثر داره. هر صدا یه فاصله‌ی حداقلی داره و تعداد صداهای هم‌زمان محدوده. */
+let AC = null, MASTER = null, NOISE = null, soundOn = lsGet("hk_snd") !== "0", quick = lsGet("hk_quick") === "1";
+const AU = { voices: 0, last: {}, prime: false };
+function unlockAudio() {
+  try {
+    if (AC && AC.state === "running" && AU.prime) return;
+    if (!AC) {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+      AC = new C(); AC.onstatechange = () => { if (AC.state !== "running") AU.voices = 0; };
+      const cp = AC.createDynamicsCompressor(); cp.threshold.value = -16; cp.knee.value = 12; cp.ratio.value = 5; cp.attack.value = 0.003; cp.release.value = 0.18;
+      MASTER = AC.createGain(); MASTER.gain.value = 0.9; MASTER.connect(cp); cp.connect(AC.destination);
+      const n = (AC.sampleRate * 1.2) | 0; NOISE = AC.createBuffer(1, n, AC.sampleRate); const ch = NOISE.getChannelData(0); for (let i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+    }
+    if (AC.state !== "running") { const p = AC.resume(); if (p && p.catch) p.catch(() => {}); }
+    if (!AU.prime) { const b = AC.createBuffer(1, 1, 22050), s = AC.createBufferSource(); s.buffer = b; s.connect(AC.destination); s.start(0); AU.prime = true; } // iOS: یه بافر خالی داخل همون ژست
+  } catch (e) {}
+}
+["pointerdown", "touchstart", "touchend", "mousedown", "click", "keydown"].forEach((ev) => addEventListener(ev, unlockAudio, { capture: true, passive: true }));
+document.addEventListener("visibilitychange", () => { if (document.hidden) AU.prime = false; }); // iOS بعد از برگشت ممکنه context رو «interrupted» کنه؛ با اولین لمس دوباره باز می‌شه
+const sndOk = () => soundOn && !!AC && AC.state === "running" && !document.hidden && AU.voices < 36;
+const sndOut = (pan) => { if (pan && AC.createStereoPanner) { const p = AC.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, pan)); p.connect(MASTER); return p; } return MASTER; };
+// beep(فرکانس، مدت، شکل موج، بلندی، تأخیر(ثانیه)، {to: فرکانس پایانی, pan, att})
+function beep(f, d, type, vol, when, o) {
+  if (!sndOk()) return;
+  try {
+    o = o || {}; const t = AC.currentTime + 0.005 + (when || 0), osc = AC.createOscillator(), g = AC.createGain(), v = vol || 0.08;
+    osc.type = type || "sine"; osc.frequency.setValueAtTime(f, t); if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + d);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + (o.att || 0.004)); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    osc.connect(g); g.connect(sndOut(o.pan)); osc.start(t); osc.stop(t + d + 0.03); AU.voices++; osc.onended = () => { AU.voices--; };
+  } catch (e) {}
+}
+// noise(مدت، بلندی، فرکانس فیلتر، تأخیر، {q, to, pan, type})
+function noise(d, vol, f0, when, o) {
+  if (!sndOk() || !NOISE) return;
+  try {
+    o = o || {}; const t = AC.currentTime + 0.005 + (when || 0), src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain();
+    src.buffer = NOISE; f.type = o.type || "bandpass"; f.Q.value = o.q || 0.9; f.frequency.setValueAtTime(f0 || 1800, t); if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, t + d);
+    g.gain.setValueAtTime(Math.max(0.0002, vol || 0.2), t); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    src.connect(f); f.connect(g); g.connect(sndOut(o.pan)); src.start(t, Math.random() * 0.6, d + 0.02); AU.voices++; src.onended = () => { AU.voices--; };
+  } catch (e) {}
+}
+function thud(f1, f2, d, vol, when) { beep(f1, d, "sine", vol, when, { to: Math.max(20, f2), att: 0.003 }); }
+function arp(freqs, type, vol, step, d, when) { freqs.forEach((f, i) => beep(f, d || step * 2, type || "triangle", vol, (when || 0) + i * step)); }
+const sfx = {};
+// def(نام، حداقل فاصله‌ی دو پخش (ms)، تابع) — تکرار خیلی نزدیک دور ریخته می‌شه
+function def(k, gap, fn) { sfx[k] = (...a) => { if (!sndOk()) return; const n = performance.now(); if (n - (AU.last[k] || 0) < gap) return; AU.last[k] = n; try { fn(...a); } catch (e) {} }; }
+// ── رابط ──
+def("click", 45, (kind) => {
+  if (kind === "pri") { beep(520, 0.05, "triangle", 0.07); beep(780, 0.07, "triangle", 0.06, 0.04); }
+  else if (kind === "danger") { beep(300, 0.06, "triangle", 0.07); beep(210, 0.09, "triangle", 0.06, 0.04); }
+  else if (kind === "chip") { beep(1000, 0.035, "sine", 0.05); noise(0.02, 0.08, 4000); }
+  else { beep(900, 0.035, "square", 0.022); beep(1350, 0.03, "sine", 0.04); }
+});
+def("pick", 60, () => { beep(660, 0.045, "triangle", 0.07); noise(0.03, 0.09, 3000); });          // انتخاب ورق از دست خودم
+def("deny", 150, () => { beep(190, 0.13, "sawtooth", 0.045, 0, { to: 120 }); beep(150, 0.12, "sawtooth", 0.04, 0.09); }); // ورق غیرمجاز
+def("suitPick", 120, () => { beep(587, 0.07, "triangle", 0.07); beep(880, 0.11, "triangle", 0.07, 0.06); }); // انتخاب خال حکم (حاکم)
+def("swatch", 150, () => { noise(0.2, 0.1, 1500, 0, { to: 500 }); beep(480, 0.14, "triangle", 0.05, 0.02, { to: 700 }); }); // عوض شدن زمین (برای بقیه)
+// ── ورق‌ها ──
+def("cardMine", 40, () => { noise(0.07, 0.26, 2100); thud(230, 90, 0.09, 0.28); beep(520, 0.06, "triangle", 0.07); });
+def("cardOther", 40, (pan) => { noise(0.05, 0.15, 3500, 0, { pan }); beep(340, 0.05, "triangle", 0.045, 0, { pan }); });
+def("aceCard", 60, () => { noise(0.04, 0.14, 4300); beep(880, 0.05, "triangle", 0.045); });
+def("hakem", 400, () => { arp([523, 659, 784, 1047], "triangle", 0.07, 0.085, 0.2); noise(0.35, 0.07, 6500, 0.1); });
+def("deal", 500, (n) => { for (let i = 0; i < n; i++) noise(0.035, 0.13, 3800 + ((i * 517) % 1100), i * (n > 6 ? 0.045 : 0.07)); thud(160, 80, 0.1, 0.12, n * (n > 6 ? 0.045 : 0.07)); });
+def("sweep", 150, () => { noise(0.14, 0.1, 1700, 0, { to: 700 }); beep(300, 0.1, "sine", 0.045); });
+def("cut", 250, () => { thud(210, 45, 0.24, 0.45); noise(0.16, 0.4, 2800, 0, { to: 900 }); beep(2000, 0.06, "square", 0.045, 0.01, { to: 900 }); beep(700, 0.11, "square", 0.04, 0.07, { to: 300 }); });
+// ── نوبت و تایمر ──
+def("turn", 300, (delay) => { beep(880, 0.12, "sine", 0.09, delay || 0); beep(1175, 0.16, "sine", 0.07, (delay || 0) + 0.1); });
+def("remind", 1500, () => { beep(660, 0.16, "sine", 0.04); beep(660, 0.2, "sine", 0.034, 0.2); });  // ۱۰ ثانیه مونده: ملایم
+def("tick", 400, (alt, u) => { const v = 0.03 + 0.03 * (u || 0); if (alt) { beep(1700, 0.03, "square", v); noise(0.02, 0.1, 5000); } else { beep(1150, 0.04, "square", v); noise(0.02, 0.08, 2500); } }); // ۵ ثانیه‌ی آخر: تیک‌تاک
+// ── حکم ──
+def("trump", 600, () => { thud(150, 60, 0.25, 0.3); arp([659, 880, 1319], "triangle", 0.08, 0.09, 0.22, 0.04); noise(0.3, 0.07, 6000, 0.1); });
+// ── دست ──
+def("trickMine", 300, () => arp([660, 880, 1175, 1568], "triangle", 0.075, 0.07, 0.16));
+def("trickTeam", 300, () => arp([587, 784], "triangle", 0.06, 0.09, 0.18));
+def("trickOpp", 300, () => { beep(330, 0.2, "sine", 0.07); beep(262, 0.28, "sine", 0.07, 0.1); });
+def("trickNeutral", 300, () => beep(520, 0.12, "triangle", 0.05));
+// ── کوت و حاکم‌کوت (good: به نفع تیم منه یا تماشاچی) ──
+def("kot", 1500, (good) => {
+  if (good) { thud(110, 50, 0.4, 0.5); noise(0.5, 0.14, 5200, 0.05); arp([523, 659, 784, 1047, 1319], "triangle", 0.09, 0.1, 0.22); arp([523, 659, 784, 1047], "sine", 0.05, 0.012, 0.7, 0.55); }
+  else { thud(95, 35, 0.5, 0.5); arp([392, 370, 349, 311], "triangle", 0.07, 0.16, 0.3, 0.05); }
+});
+def("hkot", 1500, (good) => {
+  beep(good ? 110 : 82, 1.4, "sine", 0.2); beep(good ? 220 : 165, 1.1, "sine", 0.09); noise(0.9, 0.16, 900, 0, { to: 3000 });
+  if (good) { arp([392, 494, 587, 740, 880, 1175, 1568], "triangle", 0.085, 0.08, 0.24, 0.15); arp([392, 494, 587, 784], "sine", 0.05, 0.012, 0.9, 0.8); }
+  else arp([466, 415, 370, 311, 247], "triangle", 0.08, 0.17, 0.34, 0.2);
+});
+// ── پایان دور / بازی ──
+def("roundWin", 800, () => arp([523, 659, 784, 1047], "triangle", 0.08, 0.1, 0.22));
+def("roundLose", 800, () => arp([392, 330, 262], "sine", 0.07, 0.14, 0.24));
+def("gameWin", 1500, () => { arp([523, 659, 784, 1047, 784, 1047, 1319, 1568], "triangle", 0.09, 0.11, 0.24); arp([523, 659, 784, 1047], "sine", 0.06, 0.012, 0.9, 0.95); thud(130, 60, 0.3, 0.35, 0.95); noise(0.6, 0.1, 6500, 0.9); });
+def("gameLose", 1500, () => { arp([392, 370, 330, 262], "triangle", 0.08, 0.22, 0.38); thud(120, 45, 0.5, 0.3, 0.9); });
+def("gameEnd", 1500, () => arp([523, 659, 784], "sine", 0.06, 0.14, 0.3));
+// ── لابی و حضور ──
+def("join", 200, () => arp([660, 990], "sine", 0.07, 0.09, 0.16));
+def("leave", 200, () => arp([770, 520], "sine", 0.06, 0.09, 0.16));
+def("takeover", 400, () => { [330, 440, 330, 494].forEach((f, i) => beep(f, 0.07, "square", 0.035, i * 0.075)); noise(0.1, 0.06, 1200, 0.3); }); // جایگزین شدن ربات
+// ── گفتگو و اتصال ──
+def("chat", 250, () => { beep(880, 0.09, "sine", 0.065); beep(1320, 0.12, "sine", 0.055, 0.06); });
+def("offline", 3000, () => { beep(440, 0.22, "sawtooth", 0.035); beep(330, 0.3, "sawtooth", 0.035, 0.16); });
+def("online", 3000, () => arp([523, 784], "sine", 0.06, 0.1, 0.2));
+
+/* ═══════════ شبکه ═══════════ */
+const S = { code: "", v: null, off: 0, lastPing: 0, timer: null, stop: false, busy: false, sel: "", handSig: "", chatSeen: -1, on: new Set(), roundKey: "", aceKey: "", sweeping: false, netBad: 0, pick: -1, sndGen: 0, mine: new Set(), tmKey: "", tmRem: false, tmTick: 99, lastSig: "", netDown: false };
+async function api(act, body, quiet) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(API + act, { method: "POST", headers: { "content-type": "application/json", "x-tg-init": tgInit() }, body: JSON.stringify(Object.assign({ code: S.code }, body || {})), signal: ctl.signal });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error) { const e = new Error(j.error || "net"); e.code = j.error || "net"; e.status = r.status; throw e; }
+    S.netBad = 0; $("#net").style.display = "none";
+    if (S.netDown) { S.netDown = false; sfx.online(); } // وصل شدنِ دوباره
+    return j;
+  } catch (e) {
+    if (e.name === "AbortError" || e.code === "net" || e instanceof TypeError) { if (++S.netBad >= 2) { $("#net").style.display = "block"; if (!S.netDown) { S.netDown = true; sfx.offline(); } } const x = new Error("net"); x.code = "net"; throw x; }
+    throw e;
+  } finally { clearTimeout(to); }
+}
+async function act(name, body) {
+  if (S.busy) return null; S.busy = true;
+  try { const r = await api(name, body); if (r.v) applyView(r.v); return r; }
+  catch (e) { if (e.code !== "net") { toast(ERR[e.code] || "خطا: " + e.code); if (e.code === "no_room" || e.code === "closed") goHome(); } else toast("اتصال برقرار نیست"); return null; }
+  finally { S.busy = false; }
+}
+function applyView(v) {
+  if (S.v && v.code === S.v.code && v.ver < S.v.ver) return; // پاسخ کهنه
+  const prev = S.v; S.v = v; S.off = v.t - Date.now(); S.on = new Set(v.on || []);
+  render(prev, v);
+}
+async function loop() {
+  clearTimeout(S.timer);
+  if (!S.code || S.stop) return;
+  let d = 1200;
+  try {
+    const body = { since: S.v ? S.v.ver : 0 };
+    if (Date.now() - S.lastPing > 5000) { body.ping = true; S.lastPing = Date.now(); }
+    if (!S.busy) {
+      const r = await api("poll", body, true);
+      if (r.v) applyView(r.v); else if (r.same) { S.off = r.t - Date.now(); S.on = new Set(r.on || []); updatePresence(); }
+    }
+    const v = S.v; d = v && v.fast ? 450 : v && v.phase === "play" ? 1000 : 1500;
+  } catch (e) {
+    if (e.code === "no_room" || e.code === "closed") { toast(ERR[e.code]); goHome(); return; }
+    if (e.code === "auth") { toast(ERR.auth); return; }
+    d = 2500;
+  }
+  if (document.hidden) d = Math.max(d, 3000);
+  S.timer = setTimeout(loop, d);
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && S.code) { clearTimeout(S.timer); S.lastPing = 0; loop(); } });
+
+/* ═══════════ ورود/خروج از میز ═══════════ */
+function show(id) { $$(".screen").forEach((s) => s.classList.toggle("on", s.id === id)); }
+function goHome() {
+  clearTimeout(S.timer); S.sndGen++; S.mine.clear(); S.lastSig = ""; S.tmKey = ""; applyTheme(null); S.code = ""; S.v = null; S.handSig = ""; S.roundKey = ""; S.aceKey = ""; S.chatSeen = -1; lsSet("hk_last", "");
+  $$(".ov").forEach((o) => o.classList.remove("on")); $("#trumpSheet").classList.remove("on"); $("#autoBar").classList.remove("on");
+  show("home");
+}
+async function enter(code, create) {
+  S.code = code; S.v = null; S.handSig = ""; S.chatSeen = -1; S.stop = false;
+  try {
+    let r;
+    if (create) { S.code = ""; r = await api("create", {}); S.code = r.v.code; }
+    else {
+      try { r = await api("join", {}); }
+      catch (e) { if (e.code === "full") r = await api("join", { spectate: 1 }); else throw e; }
+    }
+    lsSet("hk_last", S.code); applyView(r.v); S.lastPing = Date.now(); loop();
+  } catch (e) { toast(e.code === "net" ? "اتصال برقرار نیست" : ERR[e.code] || "خطا"); S.code = ""; show("home"); }
+}
+
+/* ═══════════ رندر ═══════════ */
+/* ───── زمین (تم میز): cfg.table از سرور → data-table روی <html> ───── */
+const TABLES = [["green", "سبز کلاسیک"], ["navy", "آبی شب"], ["royal", "قرمز سلطنتی"], ["wood", "چوب"], ["dark", "تیره ساده"], ["plum", "بنفش شاهانه"]];
+const tableId = (v) => { const t = v && v.cfg && v.cfg.table; return TABLES.some((x) => x[0] === t) ? t : "green"; }; // نسخه‌ی قدیمی/نامعتبر = پیش‌فرض
+function applyTheme(v) {
+  const id = tableId(v), root = document.documentElement;
+  if (root.dataset.table === id) return;
+  root.dataset.table = id;
+  try { const bg = getComputedStyle(root).getPropertyValue("--bg").trim(); if (bg) { tg && tg.setHeaderColor && tg.setHeaderColor(bg); tg && tg.setBackgroundColor && tg.setBackgroundColor(bg); const m = document.querySelector('meta[name="theme-color"]'); m && m.setAttribute("content", bg); } } catch (e) {}
+}
+function render(prev, v) {
+  applyTheme(v);
+  renderScreen(prev, v);
+  try { soundEvents(prev, v); } catch (e) {}
+}
+function renderScreen(prev, v) {
+  if (v.phase === "closed") { toast("این میز بسته شد"); goHome(); return; }
+  if (v.phase === "lobby") { show("lobby"); renderLobby(v); $$(".ov").forEach((o) => o.id !== "ovRules" && o.classList.remove("on")); $("#trumpSheet").classList.remove("on"); return; }
+  show("game"); renderGame(prev, v); renderOverlays(prev, v);
+}
+const teamOf = (s) => s & 1;
+const seatName = (v, i) => (v.seats[i] ? v.seats[i].name : "—");
+
+
+/* ═══════════ صدای رویدادها ═══════════
+   همه‌ی صداها از «تفاوتِ نمای قبلی و جدید» (prev → v) تشخیص داده می‌شن، نه از خودِ poll؛ پس هر رویداد فقط یک بار پخش می‌شه
+   (حتی اگه یه نما دوباره برسه یا چند حرکت بین دو poll رد شده باشه). همه‌ی رویدادها از داده‌ی عمومیِ میز ساخته می‌شن؛
+   پس برای بازیکن‌ها و تماشاچی‌ها یکسان پخش می‌شه. صدای ورق خودم هم از همون لحظه‌ی لمس پخش شده (S.mine) و دوباره پخش نمی‌شه. */
+const lastSig = (v) => (v.last ? v.last.cards.map((x) => x.c).join() + ">" + v.last.w : "");
+const PAN = [0, 0.55, 0, -0.55]; // جای ورق روی صفحه: ۱ راست، ۲ بالا، ۳ چپ
+function soundEvents(prev, v) {
+  if (!prev || prev === v || prev.code !== v.code || v.phase === "closed" || !sndOk()) return;
+  const gen = S.sndGen, Q = (ms, fn) => { if (ms <= 0) fn(); else setTimeout(() => { if (gen === S.sndGen && S.v && S.v.code === v.code) fn(); }, ms); };
+  const me = v.me, myT = me >= 0 ? teamOf(me) : -1, lobby = v.phase === "lobby" && prev.phase === "lobby";
+  // ── لابی: ورود/خروج بازیکن و ربات، عوض شدن زمین ──
+  if (lobby) {
+    const key = (p) => (p.bot ? "b:" + p.name : "u:" + p.uid), ks = (x) => new Set(x.seats.filter(Boolean).map(key));
+    const a = ks(prev), b = ks(v), joined = [...b].filter((k) => !a.has(k)), left = [...a].filter((k) => !b.has(k));
+    if (joined.length) sfx.join(); else if (left.length) sfx.leave();
+    if (prev.cfg.table !== v.cfg.table && !(me >= 0 && v.host === me)) sfx.swatch(); // میزبان خودش با لمس صدا رو شنیده
+    return;
+  }
+  if (v.phase === "lobby" || prev.phase === "lobby") return;
+  let at = 0; // تأخیرِ رویدادهای بعدی تو همین نما (تا روی هم نیفتن)
+  // ── پخش شدن ورق‌ها: ۵ ورق اول (شروع دور) ──
+  if (v.phase === "trump" && prev.phase !== "trump") { sfx.deal(5); at = 450; }
+  // ── انتخاب/اعلام حکم برای همه + پخش بقیه‌ی ورق‌ها ──
+  if (v.trump && !prev.trump && v.round === prev.round) { Q(at, () => sfx.trump()); Q(at + 520, () => sfx.deal(8)); at += 1000; }
+  // ── ورق‌های تازه‌ی روی میز ──
+  const ls = lastSig(v), doneNew = ls !== lastSig(prev) && v.last, seen = new Set(prev.trick.map((x) => x.c));
+  const order = doneNew ? v.last.cards.map((x) => ({ s: x.s, c: x.c })).concat(v.trick.filter((x) => !v.last.cards.some((y) => y.c === x.c))) : v.trick;
+  const fresh = order.filter((x) => !seen.has(x.c)).slice(-4);
+  const inTrick = new Map(v.trick.map((x, i) => [x.c, i]));
+  let cutHit = false;
+  fresh.forEach((x, k) => {
+    const mineLocal = x.s === me && S.mine.has(x.c); if (mineLocal) S.mine.delete(x.c);
+    const i = inTrick.get(x.c), cut = i > 0 && !!v.trump && x.c[0] === v.trump && v.trick[0].c[0] !== v.trump;
+    if (cut) { cutHit = true; Q(k * 130, () => sfx.cut()); }
+    else if (!mineLocal) Q(k * 130, () => (x.s === me ? sfx.cardMine() : sfx.cardOther(PAN[relPos(v, x.s)])));
+  });
+  // ── بردن دست: دست من / تیم من / حریف ──
+  if (doneNew && ls !== S.lastSig) {
+    const w = v.last.w, kind = me < 0 ? "trickNeutral" : w === me ? "trickMine" : teamOf(w) === myT ? "trickTeam" : "trickOpp";
+    Q(fresh.length * 130 + (cutHit ? 320 : 140), () => sfx[kind]());
+  }
+  S.lastSig = ls;
+  // ── نوبت من (بعد از صداهای هم‌زمان) ──
+  const myTurn = me >= 0 && v.turn === me && (v.phase === "play" || v.phase === "trump");
+  if (myTurn && !(prev.turn === me && (prev.phase === v.phase || (prev.phase === "trump" && v.phase === "play")))) Q(0, () => sfx.turn(at / 1000 + (doneNew ? 0.45 : 0))); // حاکم بعد از انتخاب حکم خودش می‌دونه نوبتشه
+  // ── ورود/خروج و جایگزین شدن ربات وسط بازی ──
+  let leave = false, back = false, bot = false;
+  for (let i = 0; i < 4; i++) {
+    const p0 = prev.seats[i], p1 = v.seats[i]; if (!p0 || !p1) continue;
+    if (p1.left && !p0.left) leave = true;
+    else if ((p1.bot && !p0.bot) || (p1.auto && !p0.auto)) bot = true;
+    else if ((p0.left && !p1.left) || (p0.auto && !p1.auto && !p1.bot) || (!p1.bot && p0.uid !== p1.uid)) back = true;
+  }
+  if (bot) sfx.takeover(); else if (leave) sfx.leave(); else if (back) sfx.join();
+}
+function timerSounds(v, left, lim) {
+  if (v.me < 0 || v.turn !== v.me || document.hidden) return;
+  const key = v.code + ":" + v.turnAt + ":" + v.turn + ":" + v.phase;
+  if (S.tmKey !== key) { S.tmKey = key; S.tmRem = false; S.tmTick = 99; }
+  if (left <= 10 && left > 5 && !S.tmRem && lim > 12) { S.tmRem = true; sfx.remind(); }       // یادآوری ملایم
+  if (left <= 5 && left > 0) { const sec = Math.ceil(left); if (sec < S.tmTick) { S.tmTick = sec; S.tmRem = true; sfx.tick(sec % 2, (5 - sec) / 4); } } // تیک‌تاک
+}
+
+/* ───── لابی ───── */
+function slotHtml(v, i) {
+  const p = v.seats[i], amHost = v.me >= 0 && v.host === v.me, mine = v.me === i, pk = S.pick;
+  // میزبان چینش رو تعیین می‌کنه: «جابه‌جا» رو رو یه صندلی بزنه، بعد «بیار اینجا» رو صندلی مقصد
+  const pickBtn = !amHost ? "" : pk < 0 ? `<button class="btn sm ghost" data-a="pick" data-s="${i}">🔀 جابه‌جا</button>` : pk === i ? `<button class="btn sm gold" data-a="pick" data-s="${i}">✖ لغو</button>` : `<button class="btn sm gold" data-a="pick" data-s="${i}">⬇ بیار اینجا</button>`;
+  if (!p) {
+    const bot = amHost ? `<button class="btn sm ghost" data-a="bot" data-s="${i}">🤖 ربات</button>` : "";
+    return `<div class="empty">خالی</div><div class="acts">${bot}${pickBtn}</div>`;
+  }
+  const on = p.bot || S.on.has(p.uid);
+  const tags = [mine ? "<b>تو</b>" : "", v.host === i ? "👑 میزبان" : "", p.bot ? "🤖 ربات" : ""].filter(Boolean).join(" • ");
+  const x = amHost && !mine ? `<button class="x" data-a="${p.bot ? "unbot" : "kick"}" data-s="${i}">✕</button>` : "";
+  return `${x}<div class="av" style="--c:${p.bot ? "#58708a" : `hsl(${hue(p.uid)} 55% 42%)`}">${p.bot ? "🤖" : esc(initial(p.name))}<span class="dot ${on ? "on" : ""}"></span></div><div class="nm">${esc(p.name)}</div><div class="tags">${tags}</div>${pickBtn ? `<div class="acts">${pickBtn}</div>` : ""}`;
+}
+function renderLobby(v) {
+  const host = v.me >= 0 && v.host === v.me, c = v.cfg;
+  if (!host) S.pick = -1;
+  $("#lbCode").textContent = v.code;
+  $$("#lobby .slot").forEach((s) => { const i = +s.dataset.s; s.innerHTML = slotHtml(v, i); s.classList.toggle("pk", S.pick === i); });
+  $("#lbHint").textContent = host ? (S.pick >= 0 ? "حالا روی صندلی مقصد «بیار اینجا» رو بزن." : "هم‌تیمی‌ها روبه‌روی هم می‌شینن (هر تیم یه جعبه). با «🔀 جابه‌جا» تعیین کن کی با کی باشه.") : "هم‌تیمی‌ها روبه‌روی هم می‌شینن؛ چینش رو میزبان تعیین می‌کنه.";
+  const chips = (arr, cur, key, fmt) => arr.map((x) => `<button class="chip ${x === cur ? "sel" : ""}" ${host ? `data-cfg="${key}" data-val="${x}"` : "disabled"}>${fmt(x)}</button>`).join("");
+  $("#lbCfg").innerHTML = `<div class="r"><span>تعداد دست</span>${chips([1, 3, 5, 7, 9, 11], c.target, "target", fa)}</div>
+    <small class="note">هر دور برنده ۱ دست می‌گیره (کوت ۲، حاکم‌کوت ۳). تیمی که اول به این تعداد برسه، برنده‌ی بازیه.</small>
+    <div class="r"><span>زمان هر نوبت</span>${chips([0, 20, 30, 45, 60], c.turnSec, "turnSec", (x) => (x ? fa(x) + " ث" : "∞"))}</div>
+    <small class="note">اگه زمان تموم بشه یا کسی بره/نتش قطع بشه، ربات بهترین ورق رو به جاش می‌زنه.</small>
+    <div class="r"><span>مدل زمین</span></div>
+    <div class="tchips">${TABLES.map(([id, nm]) => `<button class="tchip ${id === tableId(v) ? "sel" : ""}" ${host ? `data-cfg="table" data-val="${id}"` : "disabled"} aria-pressed="${id === tableId(v)}"><span class="tp" data-table="${id}"><b class="u"></b><i></i><b class="o"></b></span><span class="tn">${nm}</span></button>`).join("")}</div>
+    <small class="note">${host ? "زمین برای همه‌ی بازیکن‌ها و تماشاچی‌ها یکسانه و بعد از شروع بازی عوض نمی‌شه." : "زمین رو میزبان انتخاب می‌کنه."}</small>`;
+  const filled = v.seats.filter(Boolean).length;
+  let a = "";
+  if (v.me < 0) a = `<div class="hint">میز پر است؛ تماشاچی هستی 👀</div>`;
+  else if (host) a = (filled < 4 ? `<button class="btn" data-a="fill">🤖 پر کردن خالی‌ها با ربات</button>` : "") + `<button class="btn pri" id="lbStart">${filled === 4 ? "▶ شروع بازی" : "▶ شروع (خالی‌ها = ربات)"}</button>`;
+  else a = `<div class="hint">منتظر میزبان (${esc(seatName(v, v.host))}) تا بازی رو شروع کنه…</div>`;
+  a += `<button class="btn ghost" id="lbLeave">🚪 خروج از میز</button>`;
+  $("#lbAct").innerHTML = a;
+}
+
+/* ───── بازی ───── */
+const relPos = (v, i) => (i - Math.max(v.me, 0) + 4) % 4;
+function ensureSeats() {
+  const t = $("#table");
+  for (let p = 0; p < 4; p++) if (!$(".seat.p" + p, t)) {
+    const s = el("div", "seat p" + p);
+    s.innerHTML = '<div class="av"><span class="ch"></span><span class="secs"></span></div><div class="nm"></div><div class="cnt"></div><span class="tag"></span><span class="crown" style="display:none">👑</span>';
+    t.appendChild(s);
+  }
+}
+function suitSorted(hand, trump) {
+  const order = ["S", "H", "C", "D"]; if (trump) { order.splice(order.indexOf(trump), 1); order.unshift(trump); }
+  return hand.slice().sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]) || +b.slice(1) - +a.slice(1));
+}
+const PIPS = (() => { const six = [[0, 0], [1, 0], [0, .5], [1, .5], [0, 1], [1, 1]], four = [[0, 0], [1, 0], [0, 1], [1, 1]], n = [[0, 0], [1, 0], [0, 1 / 3], [1, 1 / 3], [0, 2 / 3], [1, 2 / 3], [0, 1], [1, 1]];
+  return { 2: [[.5, 0], [.5, 1]], 3: [[.5, 0], [.5, .5], [.5, 1]], 4: four, 5: four.concat([[.5, .5]]), 6: six, 7: six.concat([[.5, .25]]), 8: six.concat([[.5, .25], [.5, .75]]), 9: n.concat([[.5, .5]]), 10: n.concat([[.5, 1 / 6], [.5, 5 / 6]]) }; })();
+function cardEl(c) {
+  const s = c[0], r = +c.slice(1), l = rankLab(r), face = r >= 11 && r <= 13, ace = r === 14;
+  const d = el("div", "card " + (isRed(s) ? "red" : "blk") + (face ? " face" : ace ? " ace" : ""));
+  const u = '<use href="#s-' + s + '"/>';
+  // ۲..۱۰: چیدمان استاندارد خال‌ها؛ شاه/بی‌بی/سرباز: قاب طلایی + نقاشی؛ تک: خال بزرگ توی حلقه‌ی طلایی
+  const mid = face ? `<div class="fr"><svg viewBox="0 0 30 40" preserveAspectRatio="xMidYMid slice"><use href="#f-${{ 11: "J", 12: "Q", 13: "K" }[r]}"/></svg></div><svg class="fs a">${u}</svg><svg class="fs b">${u}</svg>`
+    : ace ? `<svg class="ac" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#fffbee" stroke="#e2a52c" stroke-width="1.8"/><circle cx="20" cy="20" r="15.2" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1.6 1.6" opacity=".5"/><use href="#s-${s}" x="8" y="8" width="24" height="24" fill="currentColor"/></svg>`
+    : `<div class="pips">${(PIPS[r] || []).map(([x, y]) => `<svg class="pp${y > .5 ? " f" : ""}" style="left:${x * 100}%;top:${y * 100}%">${u}</svg>`).join("")}</div>`;
+  const idx = `<b${l.length > 1 ? ' class="t"' : ""}>${l}</b>${suitSvg(s)}`;
+  d.dataset.c = c; d.innerHTML = `<i class="tl">${idx}</i>${mid}<i class="br">${idx}</i>`;
+  return d;
+}
+function renderGame(prev, v) {
+  ensureSeats();
+  const me = Math.max(v.me, 0), myT = teamOf(me), live = v.phase === "play" || v.phase === "trump";
+  // نوار بالا
+  const us = myT, them = 1 - myT;
+  $("#scUs").textContent = v.score[us]; $("#scThem").textContent = v.score[them];
+  $("#tkUs").textContent = v.tricks[us]; $("#tkThem").textContent = v.tricks[them];
+  $("#rnd").textContent = "دور " + v.round; $("#tgt").textContent = "تا " + v.cfg.target;
+  const tr = $("#trumpSu"); tr.innerHTML = v.trump ? suitSvg(v.trump, isRed(v.trump) ? "red" : "") : "—";
+  $("#bLast").style.opacity = v.last ? 1 : 0.35;
+  // صندلی‌ها
+  for (let i = 0; i < 4; i++) {
+    const p = v.seats[i], pos = relPos(v, i), s = $(".seat.p" + pos);
+    s.className = "seat p" + pos + " " + (teamOf(i) === myT ? "us" : "them") + (v.turn === i && live ? " turn" : "");
+    s.dataset.i = i;
+    if (!p) continue;
+    const av = $(".av", s); av.style.setProperty("--c", p.bot ? "#58708a" : `hsl(${hue(p.uid)} 55% 42%)`); $(".ch", s).textContent = p.bot ? "🤖" : initial(p.name);
+    $(".nm", s).textContent = p.name + (v.me === i ? " (تو)" : "");
+    $(".crown", s).style.display = v.hakem === i && v.phase !== "ace" ? "block" : "none";
+    const cnt = $(".cnt", s); cnt.innerHTML = pos === 0 || !live ? "" : `<i></i>${fa(p.n)}`;
+    $(".tag", s).textContent = p.left ? "🚪" : p.auto && !p.bot ? "🤖" : !p.bot && !S.on.has(p.uid) ? "📴" : "";
+  }
+  // وضعیت
+  const st = $("#status"), myTurn = v.me >= 0 && v.turn === v.me && live;
+  st.className = myTurn ? "me" : "";
+  if (v.phase === "trump") st.textContent = v.me === v.hakem ? "حکم رو انتخاب کن 👑" : `${seatName(v, v.hakem)} داره حکم رو انتخاب می‌کنه…`;
+  else if (v.phase === "play") st.textContent = myTurn ? "نوبت توئه!" : v.turn >= 0 ? `نوبت ${seatName(v, v.turn)}…` : v.tw >= 0 ? `${seatName(v, v.tw)} دست رو برد ✋` : "";
+  else st.textContent = v.me < 0 ? "👀 تماشاچی" : "";
+  // نوار «ربات جای تو»
+  const mp = v.me >= 0 ? v.seats[v.me] : null;
+  $("#autoBar").classList.toggle("on", !!(mp && mp.auto && !mp.bot));
+  renderCenter(prev, v); renderHand(prev, v); renderChat(prev, v);
+  // لرزش (صداها تو soundEvents)
+  if (prev && prev !== v && prev.code === v.code && myTurn && !(prev.turn === v.me && (prev.phase === v.phase || (prev.phase === "trump" && v.phase === "play")))) haptic("medium");
+  updateTimer();
+}
+// جای هر ورق در توده‌ی وسط میز (به ترتیب بازی)؛ کمی پخش‌وپلا تا طبیعی باشه ولی گوشه‌ی همه‌ی ورق‌ها دیده بشه
+const PILE = [{ dx: -0.78, dy: 0.05, r: -7 }, { dx: -0.26, dy: -0.1, r: 4 }, { dx: 0.26, dy: 0.08, r: -4 }, { dx: 0.78, dy: -0.06, r: 6 }];
+function mkPc(x, i, v, anim) {
+  const L = PILE[i], jit = ((x.c.charCodeAt(1) * 7 + i * 13) % 5) - 2, p = v.seats[x.s];
+  const w = el("div", "pc" + (anim ? " in" + relPos(v, x.s) : "") + (x.c[0] === v.trump ? " tr" : ""));
+  w.dataset.c = x.c; w.style.setProperty("--dx", `calc(var(--cw) * ${L.dx})`); w.style.setProperty("--dy", `calc(var(--cw) * ${L.dy})`); w.style.setProperty("--r", (L.r + jit) + "deg"); w.style.setProperty("--z", i + 1);
+  w.appendChild(cardEl(x.c));
+  const who = el("span", "who", p && p.bot ? "🤖" : esc(initial(p ? p.name : "؟")));
+  who.style.setProperty("--c", p && !p.bot ? `hsl(${hue(p.uid)} 55% 42%)` : "#58708a"); who.style.setProperty("--tc", teamOf(x.s) === teamOf(Math.max(v.me, 0)) ? "var(--us)" : "var(--them)");
+  w.appendChild(who); return w;
+}
+function renderCenter(prev, v) {
+  const box = $("#center");
+  const wasFull = prev && prev.code === v.code && prev.trick.length === 4 && v.trick.length === 0;
+  if (wasFull && prev.tw >= 0) { // جمع‌شدن ورق‌ها به سمت برنده
+    const wp = relPos(v, prev.tw); sfx.sweep(); S.sweeping = true;
+    $$("#center .pc").forEach((e) => e.classList.add("sw" + wp));
+    setTimeout(() => { S.sweeping = false; if (S.v) renderCenter(null, S.v); }, 380);
+    return;
+  }
+  if (S.sweeping && v.trick.length === 0) return;
+  const have = new Map($$("#center .pc").map((e) => [e.dataset.c, e])), want = new Set(v.trick.map((x) => x.c));
+  have.forEach((e, c) => { if (!want.has(c)) { e.remove(); have.delete(c); } });
+  const live = !!(prev && prev.code === v.code); // اولین نمایش (ورود وسط بازی) افکت نداره
+  v.trick.forEach((x, i) => {
+    let e = have.get(x.c);
+    if (!e) {
+      e = mkPc(x, i, v, live); box.appendChild(e);
+      if (live && i > 0 && v.trump && x.c[0] === v.trump && v.trick[0].c[0] !== v.trump) cutFx(e, seatName(v, x.s)); // با حکم برید
+    }
+    e.classList.toggle("win", v.tw >= 0 && x.s === v.tw);
+  });
+}
+function cutFx(e, name) {
+  e.classList.add("cut"); setTimeout(() => e.classList.remove("cut"), 900);
+  const cols = ["#ffd978", "#ff5a64", "#fff", "#ff9f1a"];
+  for (let k = 0; k < 14; k++) { const sp = el("i", "spark"), a = (Math.PI * 2 * k) / 14 + Math.random() * 0.4, d = 45 + Math.random() * 55; sp.style.cssText = `left:50%;top:50%;margin:-3px;--sx:${Math.cos(a) * d}px;--sy:${Math.sin(a) * d}px;--sc:${cols[k % 4]}`; e.appendChild(sp); setTimeout(() => sp.remove(), 750); }
+  const t = $("#table"); t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake"); setTimeout(() => t.classList.remove("shake"), 450);
+  const b = el("div", "cutb", "✂️ " + esc(name) + " برید!"); t.appendChild(b); setTimeout(() => b.remove(), 1900);
+  haptic("heavy"); // صدا: soundEvents
+}
+function layoutHand(n) {
+  const h = $("#hand"), W = h.clientWidth - 8, cw = Math.max(40, Math.min(72, W / (1 + (Math.max(n, 1) - 1) * 0.5)));
+  h.style.setProperty("--cw", cw + "px"); return cw;
+}
+function renderHand(prev, v) {
+  const h = $("#hand"), myTurn = v.phase === "play" && v.me >= 0 && v.turn === v.me;
+  const hand = suitSorted(v.hand, v.trump), legal = new Set(v.legal);
+  const sig = hand.join() + "|" + (myTurn ? v.legal.join() : "") + "|" + myTurn + "|" + h.clientWidth;
+  if (sig === S.handSig) return; S.handSig = sig;
+  if (!hand.includes(S.sel)) S.sel = "";
+  const cw = layoutHand(hand.length); h.innerHTML = "";
+  hand.forEach((c, i) => {
+    const d = cardEl(c); if (i) d.style.marginLeft = (-cw * 0.5) + "px";
+    if (myTurn) d.classList.add(legal.has(c) ? "ok" : "dim");
+    if (c === S.sel) d.classList.add("sel");
+    d.onclick = () => onCard(c, d, myTurn, legal);
+    h.appendChild(d);
+  });
+}
+async function onCard(c, d, myTurn, legal) {
+  const v = S.v; if (!v || v.phase !== "play") return;
+  if (!myTurn) { if (v.me >= 0) toast(v.turn >= 0 ? "هنوز نوبتت نیست" : "صبر کن…"); return; }
+  if (!legal.has(c)) { sfx.deny(); d.classList.add("shake"); setTimeout(() => d.classList.remove("shake"), 320); toast("باید هم‌خال بیاری (" + SNAME[v.trick[0].c[0]] + ")"); haptic("rigid"); return; }
+  if (S.sel === c || quick) {
+    if (S.busy || S.mine.size) return; // درخواست قبلی هنوز در راهه: لمسِ تکراری نه صدا داره نه درخواست
+    S.sel = ""; haptic("light"); sfx.cardMine(); S.mine.add(c);
+    const r = await act("play", { card: c }); S.mine.delete(c); if (!r) S.handSig = "";
+  } else { S.sel = c; S.handSig = ""; haptic("selection"); sfx.pick(); renderHand(null, v); }
+}
+/* جا اوردن/برداشتن حباب گفتگو */
+function renderChat(prev, v) {
+  const maxId = v.chat.length ? v.chat[v.chat.length - 1].id : 0;
+  if (S.chatSeen < 0) { S.chatSeen = maxId; return; }
+  const fresh = v.chat.filter((m) => m.id > S.chatSeen);
+  if (fresh.some((m) => v.me !== m.seat)) sfx.chat();
+  fresh.forEach((m) => {
+    const s = $(".seat.p" + relPos(v, m.seat)); if (!s) return;
+    const b = el("div", "bub"); b.textContent = m.t; s.appendChild(b); setTimeout(() => b.remove(), 4300);
+    if (!$("#ovChat").classList.contains("on") && v.me !== m.seat) { const bd = $("#chatBadge"); bd.style.display = "block"; bd.textContent = fa((+bd.textContent.replace(/\D/g, "") || 0) + 1); }
+  });
+  S.chatSeen = maxId;
+}
+function updatePresence() { if (S.v && S.v.phase === "lobby") renderLobby(S.v); else if (S.v) renderGame(S.v, S.v); }
+function updateTimer() {
+  const v = S.v; if (!v) return;
+  $$(".seat").forEach((s) => { const av = $(".av", s), secs = $(".secs", s); av.style.removeProperty("--p"); av.classList.remove("low"); secs.classList.remove("show"); });
+  if (!(v.phase === "play" || v.phase === "trump") || v.turn < 0) return;
+  const s = $(".seat.p" + relPos(v, v.turn)), tp = v.seats[v.turn]; if (!s || !tp || tp.bot || tp.auto) return;
+  const lim = v.cfg.turnSec; if (!lim) return;
+  const left = Math.max(0, lim - (Date.now() + S.off - v.turnAt) / 1000), av = $(".av", s), secs = $(".secs", s);
+  av.style.setProperty("--p", (left / lim * 100).toFixed(1) + "%"); av.classList.toggle("low", left < 6);
+  timerSounds(v, left, lim);
+  secs.textContent = fa(Math.ceil(left)); secs.classList.add("show");
+}
+setInterval(updateTimer, 250);
+
+/* ───── پنجره‌ها ───── */
+function renderOverlays(prev, v) {
+  const myT = teamOf(Math.max(v.me, 0));
+  // قرعه
+  const ace = $("#ovAce");
+  if (v.phase === "ace" && v.ace) {
+    const key = v.code + ":" + v.ace.cards.length + ":" + v.ace.seat + ":" + v.wait;
+    if (S.aceKey !== key) {
+      S.aceKey = key; ace.classList.add("on");
+      const row = $("#aceRow"), who = $("#aceWho"); row.innerHTML = ""; who.textContent = "";
+      const cards = v.ace.cards, left = Math.max(1200, v.wait - (Date.now() + S.off) - 900), step = Math.min(420, left / (cards.length + 1));
+      cards.forEach((x, i) => setTimeout(() => {
+        if (S.aceKey !== key) return;
+        const it = el("div", "it" + (i === cards.length - 1 ? " win" : "")); it.appendChild(cardEl(x.card)); it.appendChild(el("span", "", esc(seatName(v, x.seat)))); row.appendChild(it); sfx.aceCard();
+        if (i === cards.length - 1) { who.innerHTML = "👑 " + esc(seatName(v, v.ace.seat)) + " حاکمه!"; setTimeout(() => S.aceKey === key && sfx.hakem(), 120); }
+      }, 250 + i * step));
+    }
+  } else { ace.classList.remove("on"); S.aceKey = ""; }
+  // انتخاب حکم
+  const sheet = $("#trumpSheet"), pick = v.phase === "trump" && v.me >= 0 && v.me === v.hakem;
+  if (pick && !sheet.classList.contains("on")) {
+    const cnt = {}; v.hand.forEach((c) => (cnt[c[0]] = (cnt[c[0]] || 0) + 1));
+    $("#suitPick").innerHTML = ["S", "H", "D", "C"].map((s) => `<button class="${isRed(s) ? "red" : ""}" data-suit="${s}">${suitSvg(s)}<small>${SNAME[s]} • ${fa(cnt[s] || 0)}</small></button>`).join("");
+  }
+  sheet.classList.toggle("on", pick);
+  // نتیجه‌ی دور / پایان بازی
+  const rb = $("#ovRound");
+  if ((v.phase === "round" || v.phase === "over") && v.res) {
+    const key = v.code + ":" + v.round + ":" + v.phase;
+    if (S.roundKey !== key) {
+      S.roundKey = key; rb.classList.add("on");
+      const r = v.res, won = r.win === myT, spec = v.me < 0, over = v.phase === "over";
+      const mine = (t) => v.score[t === myT ? myT : 1 - myT];
+      const title = over ? (spec ? "بازی تموم شد" : won ? "تیم ما برد!" : "باختیم") : spec ? "نتیجه‌ی دور" : won ? "دور رو بردیم!" : "دور رو باختیم";
+      const kot = r.hkot ? "🔥 حاکم‌کوت! (۳ امتیاز)" : r.kot ? "🔥 کوت! (۲ امتیاز)" : "";
+      $("#roundBox").innerHTML = `<div class="big">${over ? (won || spec ? "🏆" : "😔") : spec ? "🃏" : won ? "✅" : "❌"}</div><h3>${title}</h3>
+        <p>دست‌ها: <b>${r.tricks[myT]}</b> به <b>${r.tricks[1 - myT]}</b> ${kot ? "<br><b style='color:var(--gold)'>" + kot + "</b>" : ""}</p>
+        <div class="res-sc"><span>${v.score[myT]}</span><span style="color:var(--mut);font-size:18px;align-self:center">—</span><span>${v.score[1 - myT]}</span></div>
+        ${over ? `<p>برنده: ${esc(seatName(v, v.winner))} و ${esc(seatName(v, v.winner + 2))}</p>` : `<p>حاکم دور بعد: 👑 ${esc(seatName(v, v.hakem))}<br><small id="rcd"></small></p>`}
+        <div class="row">${over ? `<button class="btn pri" id="rmRe">🔄 بازی دوباره</button><button class="btn ghost" id="rmOut">🚪 خروج</button>` : `<button class="btn pri" id="rmNext">▶ ادامه</button>`}</div>`;
+      if (over && won && !spec) confetti();
+      if (over) haptic("ok");
+      if (prev && prev.code === v.code) { // صدای پایان دور/بازی: برد و باخت متفاوت؛ کوت و حاکم‌کوت صدای ویژه
+        const good = spec || won, sp = r.hkot ? "hkot" : r.kot ? "kot" : "";
+        if (sp) sfx[sp](good);
+        setTimeout(() => { if (S.roundKey !== key) return; if (over) (spec ? sfx.gameEnd() : won ? sfx.gameWin() : sfx.gameLose()); else if (!sp) (spec ? sfx.roundWin() : won ? sfx.roundWin() : sfx.roundLose()); }, sp ? 1500 : 60);
+      }
+    }
+    const cd = $("#rcd"); if (cd && v.phase === "round") cd.textContent = "شروع خودکار تا " + fa(Math.max(0, Math.ceil((v.wait - Date.now() - S.off) / 1000))) + " ثانیه";
+  } else { rb.classList.remove("on"); S.roundKey = ""; }
+}
+function confetti() {
+  const cols = ["#f5c451", "#4aa3ff", "#ff7a59", "#3ddc84", "#ff5a64", "#fff"];
+  for (let i = 0; i < 70; i++) { const c = el("div", "cf"); c.style.left = Math.random() * 100 + "vw"; c.style.background = cols[i % cols.length]; c.style.animationDuration = 1.8 + Math.random() * 2 + "s"; c.style.animationDelay = Math.random() * 0.6 + "s"; document.body.appendChild(c); setTimeout(() => c.remove(), 4800); }
+}
+function showLast() {
+  const v = S.v; if (!v || !v.last) return toast("هنوز دستی بازی نشده");
+  const row = $("#ltRow"); row.innerHTML = "";
+  v.last.cards.forEach((x, i) => { const e = mkPc({ s: x.s, c: x.c }, i, v, false); if (x.s === v.last.w) e.classList.add("win"); row.appendChild(e); });
+  $("#ltWho").innerHTML = "برنده‌ی دست: <b>" + esc(seatName(v, v.last.w)) + "</b>"; $("#ovLast").classList.add("on");
+}
+function openMenu() {
+  const v = S.v, host = v && v.me >= 0 && v.host === v.me;
+  $("#menuBox").innerHTML = `<h3>منو</h3>
+    <button data-m="share">📨 دعوت دوستان به این میز</button><button data-m="copy">🔗 کپی لینک / کد: ${esc(v ? v.code : "")}</button>
+    <button data-m="snd">${soundOn ? "🔊 صدا: روشن" : "🔇 صدا: خاموش"}</button>
+    <button data-m="quick">${quick ? "👆 بازی با یک لمس: روشن" : "👆 بازی با یک لمس: خاموش (دو لمس)"}</button>
+    <button data-m="rules">📖 قوانین</button>
+    ${host ? '<button data-m="end" class="danger">⛔ بستن میز برای همه</button>' : ""}
+    <button data-m="leave" class="danger">🚪 خروج از بازی</button><button data-m="close">بستن منو</button>`;
+  $("#ovMenu").classList.add("on");
+}
+function shareLink() {
+  const v = S.v; if (!v) return; const link = v.link || "";
+  const text = "🃏 بیا با هم حکم بازی کنیم! میز " + v.code;
+  if (link && tg && tg.openTelegramLink) tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(text));
+  else copyText(link || v.code);
+}
+function copyText(t) {
+  const done = () => toast("کپی شد ✅");
+  try { navigator.clipboard.writeText(t).then(done, fb); } catch (e) { fb(); }
+  function fb() { const i = el("input"); i.value = t; document.body.appendChild(i); i.select(); try { document.execCommand("copy"); done(); } catch (e) { toast(t); } i.remove(); }
+}
+
+/* ═══════════ رویدادها ═══════════ */
+// صدای کلیک دکمه‌ها (دکمه‌های انتخاب حکم صدای خودشون رو دارن؛ ورق‌ها div هستن و صدای خودشون رو دارن)
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("button"); if (!b || b.disabled || b.dataset.suit) return;
+  sfx.click(b.classList.contains("pri") || b.classList.contains("gold") ? "pri" : b.classList.contains("danger") || b.id === "lbLeave" || b.id === "rmOut" ? "danger" : b.classList.contains("chip") || b.classList.contains("tchip") ? "chip" : "");
+}, true);
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  const id = t.id, a = t.dataset.a;
+  if (a === "pick") {
+    const i = +t.dataset.s;
+    if (S.pick < 0) { S.pick = i; return renderLobby(S.v); }
+    if (S.pick === i) { S.pick = -1; return renderLobby(S.v); }
+    const from = S.pick; S.pick = -1; return act("swap", { a: from, b: i });
+  }
+  if (a === "fill") return act("fill");
+  if (a === "bot") return act("bot", { seat: +t.dataset.s, on: 1 });
+  if (a === "unbot") return act("bot", { seat: +t.dataset.s, on: 0 });
+  if (a === "kick") return act("kick", { seat: +t.dataset.s });
+  if (t.dataset.cfg === "table") return act("cfg", { table: t.dataset.val });
+  if (t.dataset.cfg) return act("cfg", { [t.dataset.cfg]: +t.dataset.val, ...(t.dataset.cfg === "target" ? { turnSec: S.v.cfg.turnSec } : { target: S.v.cfg.target }) });
+  if (t.dataset.suit) { sfx.suitPick(); $("#trumpSheet").classList.remove("on"); return act("trump", { suit: t.dataset.suit }); }
+  if (t.dataset.m) {
+    const m = t.dataset.m; $("#ovMenu").classList.remove("on");
+    if (m === "share") shareLink(); else if (m === "copy") copyText((S.v && S.v.link) || S.code);
+    else if (m === "snd") { soundOn = !soundOn; lsSet("hk_snd", soundOn ? "1" : "0"); toast(soundOn ? "صدا روشن شد" : "صدا خاموش شد"); if (soundOn) { unlockAudio(); sfx.click("pri"); } }
+    else if (m === "quick") { quick = !quick; lsSet("hk_quick", quick ? "1" : "0"); toast(quick ? "حالا با یک لمس ورق می‌زنی" : "حالا با دو لمس ورق می‌زنی"); }
+    else if (m === "rules") $("#ovRules").classList.add("on");
+    else if (m === "end") { if (confirm("میز برای همه بسته بشه؟")) act("end").then(() => goHome()); }
+    else if (m === "leave") { if (confirm("از بازی خارج می‌شی؟ (ربات جات بازی می‌کنه)")) { act("leave").then(() => goHome()); } }
+    return;
+  }
+  switch (id) {
+    case "hCreate": return enter("", true);
+    case "hJoin": { const c = $("#hCode").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); return c.length >= 4 ? enter(c, false) : toast("کد میز رو بنویس"); }
+    case "hRules": return $("#ovRules").classList.add("on");
+    case "rlClose": return $("#ovRules").classList.remove("on");
+    case "lbShare": return shareLink();
+    case "lbCopy": return copyText((S.v && S.v.link) || S.code);
+    case "lbStart": return act("start", { fill: S.v.seats.filter(Boolean).length < 4 ? 1 : 0 });
+    case "lbLeave": return act("leave").then(() => goHome());
+    case "btnBack": return act("back");
+    case "bLast": return showLast();
+    case "ltClose": return $("#ovLast").classList.remove("on");
+    case "bMenu": return openMenu();
+    case "bChat": $("#chatBadge").style.display = "none"; $("#chatBadge").textContent = "0"; return $("#ovChat").classList.add("on");
+    case "chClose": return $("#ovChat").classList.remove("on");
+    case "chSend": { const i = $("#chIn"), x = i.value.trim(); if (x) { act("chat", { text: x }); i.value = ""; $("#ovChat").classList.remove("on"); } return; }
+    case "rmNext": return act("next");
+    case "rmRe": return act("rematch");
+    case "rmOut": return act("leave").then(() => goHome());
+  }
+  if (t.closest("#chEm,#chPh")) { act("chat", { text: t.textContent }); $("#ovChat").classList.remove("on"); }
+});
+$("#chIn").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#chSend").click(); });
+$$(".ov").forEach((o) => o.addEventListener("click", (e) => { if (e.target === o && o.id !== "ovRound" && o.id !== "ovAce") o.classList.remove("on"); }));
+$("#chEm").innerHTML = ["👏", "😂", "😮", "😡", "🔥", "🙏", "😎", "💔"].map((x) => `<button>${x}</button>`).join("");
+$("#chPh").innerHTML = ["آفرین! 👌", "عجله کن ⏱", "حکمت چی بود؟", "وای نه 😅", "ایول شریک!", "بازی خوبی بود"].map((x) => `<button>${x}</button>`).join("");
+addEventListener("resize", () => { S.handSig = ""; if (S.v && S.v.phase !== "lobby") renderHand(null, S.v); });
+
+/* ═══════════ شروع ═══════════ */
+(async function init() {
+  const code = startCode() || (lsGet("hk_last") || "");
+  if (code) {
+    // با لینک دعوت: مستقیم وارد میز؛ بدون لینک: فقط اگه میز قبلی هنوز زنده‌ست
+    if (startCode()) return enter(code, false);
+    S.code = code;
+    try { const r = await api("poll", { since: 0, ping: true }); if (r.v && r.v.phase !== "closed" && r.v.phase !== "over" && r.v.me >= 0) { applyView(r.v); S.lastPing = Date.now(); return loop(); } } catch (e) {}
+    S.code = "";
+  }
+  show("home");
+})();
+</script>
+</body>
+</html>
