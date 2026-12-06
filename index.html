@@ -81,6 +81,40 @@
   --tb-back1:#d49a2a; --tb-back2:#b27d1c; --tb-backl:#fff;
   --tb-low:#ff7a7a; --tb-cut:#d83a46; --tb-cut2:#a3141f; --tb-cutr:#ff8c93; --tb-cutt:#fff;
 }
+
+/* ───── فرش و کاشی ایرانی (روی زمین، خط‌وخطوط نازک تا ورق‌ها خوانا بمونن) ───── */
+[data-table="persian"]{
+  --bg:#1a0709; --panel:#2e1015; --panel2:#401a20; --mut:#e2bcc0;
+  --tb-bg:#14060a; --tb-glow:#7a1424;
+  --tb-1:#b3283a; --tb-2:#8a1a2b; --tb-3:#560c19; --tb-rim:#2a0710; --tb-rim2:#e8c36a;
+  --tb-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E %3Cg fill='none' stroke='%23e8c36a' stroke-opacity='.42' stroke-width='1.2'%3E%3Cpath d='M36 3L69 36L36 69L3 36Z'/%3E%3Cpath d='M36 15L57 36L36 57L15 36Z' stroke-opacity='.3'/%3E%3Cpath d='M36 27L45 36L36 45L27 36Z' stroke-opacity='.45'/%3E%3C/g%3E %3Cg fill='%23e8c36a' fill-opacity='.4'%3E%3Ccircle cx='36' cy='36' r='2.6'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='72' cy='0' r='5'/%3E%3Ccircle cx='0' cy='72' r='5'/%3E%3Ccircle cx='72' cy='72' r='5'/%3E%3C/g%3E %3Cg fill='%231f4fa8' fill-opacity='.38'%3E%3Cpath id='l' d='M36 19q3.6 5 0 9q-3.6-4 0-9z'/%3E%3Cuse href='%23l' transform='rotate(90 36 36)'/%3E%3Cuse href='%23l' transform='rotate(180 36 36)'/%3E%3Cuse href='%23l' transform='rotate(270 36 36)'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(#00000026 1px,#0000 1.3px) 0 0/4px 4px;
+  --tb-back1:#14305f; --tb-back2:#0e2347; --tb-backl:#e8c36a; --tb-sh:inset 0 0 0 2px var(--tb-rim2),inset 0 0 0 6px var(--tb-rim),inset 0 0 0 8px var(--tb-rim2),inset 0 0 0 11px var(--tb-rim);
+  --tb-low:#7fe9ff; --tb-cut:#16203f; --tb-cut2:#0a1128; --tb-cutr:#7fe9ff; --tb-cutt:#ffe08a;
+}
+[data-table="kashan"]{
+  --bg:#070d1d; --panel:#101b38; --panel2:#18284d; --mut:#aebbdc;
+  --tb-bg:#060b19; --tb-glow:#1b3a80;
+  --tb-1:#2b4ba0; --tb-2:#1c3478; --tb-3:#0e1d4a; --tb-rim:#08112c; --tb-rim2:#e6cf94;
+  --tb-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E %3Cg fill='none' stroke='%23e6cf94' stroke-opacity='.4' stroke-width='1.2'%3E%3Ccircle cx='48' cy='48' r='30'/%3E%3Ccircle cx='48' cy='48' r='14'/%3E%3Cpath d='M0 48Q24 24 48 48T96 48' stroke-opacity='.28'/%3E%3Cpath d='M48 0Q72 24 48 48T48 96' stroke-opacity='.28'/%3E%3C/g%3E %3Cg fill='%23e6cf94' fill-opacity='.36'%3E%3Cpath id='p' d='M48 20q7 12 0 24q-7-12 0-24z'/%3E%3Cuse href='%23p' transform='rotate(45 48 48)'/%3E%3Cuse href='%23p' transform='rotate(90 48 48)'/%3E%3Cuse href='%23p' transform='rotate(135 48 48)'/%3E%3Cuse href='%23p' transform='rotate(180 48 48)'/%3E%3Cuse href='%23p' transform='rotate(225 48 48)'/%3E%3Cuse href='%23p' transform='rotate(270 48 48)'/%3E%3Cuse href='%23p' transform='rotate(315 48 48)'/%3E%3C/g%3E %3Cg fill='%234fd1c5' fill-opacity='.5'%3E%3Ccircle cx='48' cy='48' r='3.4'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='96' cy='0' r='4'/%3E%3Ccircle cx='0' cy='96' r='4'/%3E%3Ccircle cx='96' cy='96' r='4'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(#00000026 1px,#0000 1.3px) 0 0/4px 4px;
+  --tb-back1:#9e2b3a; --tb-back2:#7d202d; --tb-backl:#e6cf94; --tb-sh:inset 0 0 0 2px var(--tb-rim2),inset 0 0 0 6px var(--tb-rim),inset 0 0 0 8px var(--tb-rim2),inset 0 0 0 11px var(--tb-rim);
+  --tb-low:#ff8f8f; --tb-cut:#d83a46; --tb-cut2:#a3141f; --tb-cutr:#ff8c93; --tb-cutt:#fff;
+}
+[data-table="esfahan"]{
+  --bg:#04151a; --panel:#0c2a31; --panel2:#12383f; --mut:#a6cfd3;
+  --tb-bg:#041014; --tb-glow:#0f6b73;
+  --tb-1:#22a8ad; --tb-2:#168088; --tb-3:#0b4f57; --tb-rim:#05282d; --tb-rim2:#f3e3b0;
+  --tb-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E %3Cg fill='none' stroke='%23f3e3b0' stroke-opacity='.5' stroke-width='1.3'%3E%3Cpath d='M32 6L38 20L52 14L46 28L60 32L46 36L52 50L38 44L32 58L26 44L12 50L18 36L4 32L18 28L12 14L26 20Z'/%3E%3Ccircle cx='32' cy='32' r='6' stroke-opacity='.45'/%3E%3C/g%3E %3Cg fill='%23ffffff' fill-opacity='.4'%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='64' cy='0' r='4'/%3E%3Ccircle cx='0' cy='64' r='4'/%3E%3Ccircle cx='64' cy='64' r='4'/%3E%3Cpath d='M32 29L35 32L32 35L29 32Z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(#00000026 1px,#0000 1.3px) 0 0/4px 4px;
+  --tb-back1:#1c3f8f; --tb-back2:#142f6e; --tb-backl:#f3e3b0; --tb-sh:inset 0 0 0 2px var(--tb-rim2),inset 0 0 0 6px var(--tb-rim),inset 0 0 0 8px var(--tb-rim2),inset 0 0 0 11px var(--tb-rim);
+  --tb-low:#ffffff; --tb-cut:#d83a46; --tb-cut2:#a3141f; --tb-cutr:#ff8c93; --tb-cutt:#fff;
+}
+[data-table="boteh"]{
+  --bg:#0b0f12; --panel:#151c20; --panel2:#1d272c; --mut:#a9b7bd;
+  --tb-bg:#070a0c; --tb-glow:#1d4a4f;
+  --tb-1:#23666a; --tb-2:#164a4e; --tb-3:#0a2b2e; --tb-rim:#061a1c; --tb-rim2:#d9b25a;
+  --tb-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E %3Cg id='b'%3E%3Cpath d='M22 56C10 48 12 26 28 18C40 12 52 22 46 34C42 41 32 39 32 33C32 28.5 38 28 39 32' fill='%23d9b25a' fill-opacity='.2' stroke='%23d9b25a' stroke-opacity='.55' stroke-width='1.3'/%3E%3Ccircle cx='26' cy='38' r='2.2' fill='%23f0d58a' fill-opacity='.6'/%3E%3Cpath d='M20 46q4-5 9-3' fill='none' stroke='%23f0d58a' stroke-opacity='.5' stroke-width='1'/%3E%3C/g%3E %3Cuse href='%23b' transform='rotate(180 44 44) translate(0 0)'/%3E %3Cg fill='%23f0d58a' fill-opacity='.35'%3E%3Ccircle cx='66' cy='12' r='2'/%3E%3Ccircle cx='12' cy='72' r='2'/%3E%3Ccircle cx='70' cy='44' r='1.4'/%3E%3Ccircle cx='18' cy='10' r='1.4'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(#00000026 1px,#0000 1.3px) 0 0/4px 4px;
+  --tb-back1:#8a2434; --tb-back2:#6c1a28; --tb-backl:#d9b25a; --tb-sh:inset 0 0 0 2px var(--tb-rim2),inset 0 0 0 6px var(--tb-rim),inset 0 0 0 8px var(--tb-rim2),inset 0 0 0 11px var(--tb-rim);
+  --tb-low:#ffd27f; --tb-cut:#d83a46; --tb-cut2:#a3141f; --tb-cutr:#ff8c93; --tb-cutt:#fff;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:var(--font);overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 button{font-family:inherit;color:inherit;border:0;cursor:pointer}
@@ -126,6 +160,12 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
 .av{width:44px;height:44px;border-radius:50%;background:var(--c,#456);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;position:relative;flex:none;box-shadow:0 2px 8px #0006}
 .av .dot{position:absolute;bottom:-1px;inset-inline-end:-1px;width:12px;height:12px;border-radius:50%;background:#6b7a70;border:2px solid var(--panel)}
 .av .dot.on{background:var(--ok)}
+.av .ch.img{display:block;width:100%;height:100%}.av .ch.img svg,.av>svg{display:block;width:100%;height:100%;border-radius:50%}
+.av.avbtn{border:0;padding:0;cursor:pointer}.av .edit{position:absolute;bottom:-3px;inset-inline-start:-3px;width:18px;height:18px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:10px;display:flex;align-items:center;justify-content:center}
+.avgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0 12px}
+.avo{padding:3px;border-radius:50%;border:3px solid transparent;background:none;aspect-ratio:1;display:block}.avo svg{display:block;width:100%;height:100%;border-radius:50%}
+.avo.sel{border-color:var(--gold);box-shadow:0 0 12px 1px var(--gold)}
+.avh{font-size:13px;color:var(--mut);font-weight:800;margin-top:6px}
 .nm{font-weight:700;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
 .cfg{background:var(--panel);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
 .cfg .r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
@@ -161,7 +201,7 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
 #trump .su{font-size:26px}#trump .su.red{color:#ff5a64}
 .ib{width:38px;background:var(--panel);border-radius:12px;font-size:18px;position:relative}
 .ib .badge{position:absolute;top:-3px;inset-inline-start:-3px;background:var(--red);color:#fff;font-size:10px;border-radius:9px;padding:1px 5px;display:none}
-#table{position:relative;flex:1;min-height:0;margin:0 8px;border-radius:26px;border:4px solid var(--tb-rim);background:radial-gradient(ellipse at 50% 45%,var(--tb-1) 0%,var(--tb-2) 50%,var(--tb-3) 100%);box-shadow:inset 0 0 0 2px var(--tb-rim2),inset 0 0 60px #00000066,0 0 0 1px #0008;direction:ltr;overflow:hidden}
+#table{position:relative;flex:1;min-height:0;margin:0 8px;border-radius:26px;border:4px solid var(--tb-rim);background:radial-gradient(ellipse at 50% 45%,var(--tb-1) 0%,var(--tb-2) 50%,var(--tb-3) 100%);box-shadow:var(--tb-sh,inset 0 0 0 2px var(--tb-rim2)),inset 0 0 60px #00000066,0 0 0 1px #0008;direction:ltr;overflow:hidden}
 #table::before{content:"";position:absolute;inset:0;background:var(--tb-tex);pointer-events:none;z-index:0}
 .seat{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;width:92px;z-index:3}
 .seat.p0{bottom:4px;left:50%;transform:translateX(-50%);flex-direction:row;width:auto;gap:8px;background:#0005;border-radius:999px;padding:3px 12px 3px 4px}
@@ -282,6 +322,11 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
 .dragcard .card{box-shadow:0 16px 28px #000b,0 0 0 2px #f5c45199}
 #center.dz::before{content:"";position:absolute;inset:-10px;border:2px dashed var(--gold);border-radius:26px;background:#f5c45114;pointer-events:none}
 #hand .card.shake{animation:shake .3s}
+/* پخش ورق: لایه‌ی ورق‌های پرنده روی میز + ظاهر شدن ورق‌های دستِ خودم همون لحظه که می‌رسن */
+.dealL{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.dc{position:absolute;left:0;top:0;width:34px;height:48px;margin:-24px 0 0 -17px;border-radius:5px;background:repeating-linear-gradient(45deg,var(--tb-back1),var(--tb-back1) 3px,var(--tb-back2) 3px,var(--tb-back2) 6px);border:1.5px solid var(--tb-backl);box-shadow:0 2px 6px #0009;will-change:transform,opacity;opacity:0}
+.dc.dk{opacity:1}
+@keyframes dealin{from{opacity:0;transform:translateY(-130px) scale(.5) rotate(-10deg)}}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .back{background:repeating-linear-gradient(45deg,var(--tb-back1),var(--tb-back1) 4px,var(--tb-back2) 4px,var(--tb-back2) 8px);border:2px solid var(--tb-backl)}
 
@@ -311,6 +356,15 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
 .chatq{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
 .chatq button{background:#0005;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:14px}
 .chatq.em button{font-size:22px;padding:4px 10px}
+#chPh{max-height:34vh;overflow:auto;-webkit-overflow-scrolling:touch}
+/* ایموجی سریع روی میز: یه دکمه‌ی کوچیک گوشه‌ی پایین‌راست، با یه لمس باز می‌شه و با یه لمس ایموجی می‌ره */
+#qe{position:absolute;right:10px;bottom:10px;z-index:8;display:none}#qe.show{display:block}
+#qeT{width:42px;height:42px;border-radius:50%;background:#000a;border:1.5px solid var(--tb-rim2);font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0008}
+#qeRow{position:absolute;right:0;bottom:52px;display:none;grid-template-columns:repeat(4,40px);gap:6px;padding:8px;border-radius:18px;background:#000d;border:1px solid var(--tb-rim2);box-shadow:0 6px 20px #000a;direction:ltr}
+#qe.open #qeRow{display:grid;animation:qein .18s ease-out}
+#qeRow button{width:40px;height:40px;font-size:24px;border-radius:12px;background:#ffffff14}
+@keyframes qein{from{transform:translateY(8px) scale(.9);opacity:0}}
+.bub.emo{background:none!important;box-shadow:none!important;font-size:36px;padding:0;overflow:visible;max-width:none;line-height:1}
 .chatin{display:flex;gap:6px}
 .chatin input{flex:1;min-width:0;background:#0006;border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--txt);font:600 15px var(--font);outline:none;-webkit-user-select:text;user-select:text}
 .menu button{display:block;width:100%;text-align:right;background:var(--panel2);border-radius:12px;padding:12px 14px;margin:6px 0;font-size:15px;font-weight:700}
@@ -379,6 +433,7 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
     <p>بازی چهارنفره‌ی دو تیمه؛ با دوستات یا با ربات‌ها.<br>یه میز بساز و لینکش رو بفرست!</p>
     <button class="btn pri" id="hCreate" style="width:100%;max-width:320px">🃏 ساخت میز جدید</button>
     <div class="row"><input id="hCode" maxlength="8" placeholder="کد میز" autocomplete="off"><button class="btn" id="hJoin">ورود</button></div>
+    <button class="btn ghost sm" id="hAv">🧑‍🎤 انتخاب آواتار</button>
     <button class="btn ghost sm" id="hRules">📖 قوانین بازی</button>
   </section>
 
@@ -412,6 +467,7 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
       <div class="pile us z" id="pileUs"><div class="pk"><div class="stk"></div><b>۰</b></div><span class="lb">دست‌های ما</span></div>
       <div class="pile them z" id="pileThem"><div class="pk"><div class="stk"></div><b>۰</b></div><span class="lb">دست‌های آنها</span></div>
       <div id="center"></div>
+      <div id="qe"><div id="qeRow"></div><button id="qeT" aria-label="ایموجی سریع">😀</button></div>
     </div>
     <div id="status"></div>
     <div class="sheet" id="trumpSheet"><b>حاکمی! با ۵ ورقت حکم رو انتخاب کن 👑</b><div class="suitpick" id="suitPick"></div></div>
@@ -424,6 +480,7 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
   <div class="ov" id="ovLast"><div class="modal"><h3>🕘 دستِ قبل</h3><div class="lt-row" id="ltRow"></div><p id="ltWho"></p><button class="btn" id="ltClose" style="width:100%">بستن</button></div></div>
   <div class="ov" id="ovChat"><div class="modal"><h3>💬 گفتگو</h3><div class="chatq em" id="chEm"></div><div class="chatq" id="chPh"></div><div class="chatin"><input id="chIn" maxlength="60" placeholder="پیام کوتاه…"><button class="btn pri sm" id="chSend">ارسال</button></div><button class="btn ghost sm" id="chClose" style="margin-top:10px;width:100%">بستن</button></div></div>
   <div class="ov" id="ovMenu"><div class="modal menu" id="menuBox"></div></div>
+  <div class="ov" id="ovAv"><div class="modal" id="avBox"></div></div>
   <div class="ov" id="ovRules"><div class="modal"><h3>📖 قوانین حکم</h3>
     <ul>
       <li>چهار نفر، دو تیم؛ هم‌تیمی‌ها روبه‌روی هم می‌شینن.</li>
@@ -485,11 +542,60 @@ const rankLab = (r) => (r <= 10 ? String(r) : { 11: "J", 12: "Q", 13: "K", 14: "
 const fa = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
 const hue = (u) => (Math.abs(((u | 0) * 2654435761) | 0) % 360);
 const initial = (n) => ([...String(n || "؟")][0] || "؟");
+/* ───── آواتارهای کارتونی (۸ آقا + ۸ خانم)؛ کاملاً SVG تو کد، بدون فایل بیرونی ───── */
+const AV_N = 16;
+// [پس‌زمینه, رنگ پوست, رنگ مو/کلاه/روسری, مدل مو, ویژگی‌ها (b=ریش m=سبیل g=عینک s=عینک آفتابی e=گوشواره l=رژ), رنگ لباس]
+const AV = [
+  ["#7fb8e8", "#f2c9a0", "#2b1b12", "short", "", "#3b6fd1"], ["#f2b36b", "#c68a5b", "#141414", "spiky", "", "#d1503b"],
+  ["#9be0a9", "#8d5a3b", "#141414", "bald", "bm", "#444c5c"], ["#e8a0b8", "#f5d0b0", "#b5651d", "curly", "g", "#2f9e77"],
+  ["#b9a2f0", "#e0ac80", "#d1403b", "cap", "m", "#e6b422"], ["#f7d56a", "#6f4529", "#141414", "afro", "", "#8a4fd1"],
+  ["#8fd3d1", "#f0c39a", "#9a9a9a", "short", "bg", "#6b4f3a"], ["#f08a8a", "#d29a6b", "#3a2412", "short", "s", "#222222"],
+  ["#f4a6c0", "#f6d3b3", "#5a3420", "long", "l", "#d1508f"], ["#a8d8f0", "#c98c5e", "#141414", "bun", "le", "#2f7fd1"],
+  ["#ffd479", "#8d5a3b", "#141414", "afro", "le", "#d16a2f"], ["#b7a6f0", "#f2c9a0", "#e3b448", "ponytail", "l", "#3bb0a6"],
+  ["#fde2a7", "#e8b88f", "#2a9d8f", "hijab", "l", "#1f6f66"], ["#9fe0b4", "#d29a6b", "#b8431f", "long", "lg", "#7a4fd1"],
+  ["#f6b3a0", "#f5d0b0", "#7b4fb3", "hijab", "l", "#4b2f80"], ["#9ec9f5", "#6f4529", "#141414", "braids", "le", "#e0a42f"],
+];
+const avCache = {};
+function avSvg(i) {
+  i = +i; if (!(i >= 0 && i < AV_N)) return "";
+  if (avCache[i]) return avCache[i];
+  const [bg, sk, hr, st, ex, sh] = AV[i], fem = i >= 8, has = (c) => ex.indexOf(c) >= 0;
+  const fringe = `<path d="M19.5 29Q18 13.5 32 13.5Q46 13.5 44.5 29Q40 19.5 32 20.5Q24 19.5 19.5 29Z" fill="${hr}"/>`;
+  const short = `<path d="M19.5 29Q18 13 32 13.5Q46 13 44.5 29Q41 21 32 21Q23 21 19.5 29Z" fill="${hr}"/>`;
+  let back = "", front = "";
+  if (st === "short" || st === "afro" || st === "bun") front = short;
+  if (st === "spiky") front = `<path d="M19.5 28L20 15L25 20L28 11L32 19L36 11L39 20L44 15L44.5 28Q41 21 32 21Q23 21 19.5 28Z" fill="${hr}"/>`;
+  if (st === "curly") back = `<g fill="${hr}">${[[21, 18], [27, 14], [33, 13], [39, 14], [44, 19], [19, 25], [45, 26]].map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="6"/>`).join("")}</g>`;
+  if (st === "cap") front = `<path d="M19 27Q19 11.5 32 11.5Q45 11.5 45 27Z" fill="${hr}"/><path d="M30 23.6H50Q52 26.8 45 27.2H30Z" fill="${hr}"/><path d="M30 25.6H49.5" stroke="#0003" stroke-width="1"/>`;
+  if (st === "afro") back = `<circle cx="32" cy="25" r="18.5" fill="${hr}"/>`;
+  if (st === "bun") back = `<circle cx="32" cy="9.5" r="6" fill="${hr}"/>`;
+  if (st === "long") { back = `<path d="M17.5 28Q14 52 22 58H42Q50 52 46.5 28Q46 12 32 12Q18 12 17.5 28Z" fill="${hr}"/>`; front = fringe; }
+  if (st === "ponytail") { back = `<path d="M18 28Q17 12 32 12Q47 12 46 28Q47 24 52 24Q58 36 50 50Q50 38 44 32Z" fill="${hr}"/>`; front = fringe; }
+  if (st === "braids") { back = `<path d="M18 28Q17 12 32 12Q47 12 46 28Q46 40 44 40H20Q18 40 18 28Z" fill="${hr}"/><path d="M19.5 36Q15 46 20 56M44.5 36Q49 46 44 56" stroke="${hr}" stroke-width="4.4" fill="none" stroke-linecap="round"/>`; front = fringe; }
+  if (st === "hijab") { back = `<path d="M32 8.5Q13.5 8.5 14 33Q14.5 49 22 58H42Q49.5 49 50 33Q50.5 8.5 32 8.5Z" fill="${hr}"/>`; front = `<path d="M20 27Q21.5 17 32 17Q42.5 17 44 27Q40 21.5 32 21.5Q24 21.5 20 27Z" fill="${hr}"/>`; }
+  const face =
+    `<circle cx="20" cy="32" r="2.6" fill="${sk}"/><circle cx="44" cy="32" r="2.6" fill="${sk}"/>` +
+    `<ellipse cx="32" cy="30" rx="12" ry="14" fill="${sk}"/>` +
+    (has("b") ? `<path d="M20.5 33Q21 47.5 32 48Q43 47.5 43.5 33Q41 41.5 32 41.5Q23 41.5 20.5 33Z" fill="${hr}"/>` : "") +
+    `<circle cx="24" cy="37" r="2.4" fill="#ff6b6b" opacity=".22"/><circle cx="40" cy="37" r="2.4" fill="#ff6b6b" opacity=".22"/>` +
+    `<path d="M24 27Q27 25.4 30 27M34 27Q37 25.4 40 27" stroke="#3a2415" fill="none" stroke-width="1.4" stroke-linecap="round"/>` +
+    `<circle cx="27" cy="31" r="1.9" fill="#222"/><circle cx="37" cy="31" r="1.9" fill="#222"/><circle cx="27.6" cy="30.4" r=".6" fill="#fff"/><circle cx="37.6" cy="30.4" r=".6" fill="#fff"/>` +
+    (fem ? `<path d="M24.6 29.4L23.6 28.4M29.4 29.4L30.4 28.4M34.6 29.4L33.6 28.4M39.4 29.4L40.4 28.4" stroke="#222" stroke-width=".9" stroke-linecap="round"/>` : "") +
+    `<path d="M32 32.5Q30.6 36 32.8 36.2" stroke="#0005" fill="none" stroke-width="1.1" stroke-linecap="round"/>` +
+    (has("m") ? `<path d="M26 37.4Q29 35.4 32 37.2Q35 35.4 38 37.4Q35 39.2 32 38Q29 39.2 26 37.4Z" fill="${hr}"/>` : "") +
+    (has("l") ? `<path d="M28 39.2Q32 43.4 36 39.2Q32 40.6 28 39.2Z" fill="#d6455d" stroke="#d6455d" stroke-width="1" stroke-linejoin="round"/>` : `<path d="M28 39.3Q32 42.6 36 39.3" stroke="#7a2e2e" fill="none" stroke-width="1.6" stroke-linecap="round"/>`) +
+    (has("g") ? `<g fill="#ffffff33" stroke="#222" stroke-width="1.3"><circle cx="27" cy="31" r="4.6"/><circle cx="37" cy="31" r="4.6"/><path d="M31.6 31H32.4"/></g>` : "") +
+    (has("s") ? `<g fill="#111"><rect x="21.5" y="28" width="9.5" height="6.2" rx="2.6"/><rect x="33" y="28" width="9.5" height="6.2" rx="2.6"/><rect x="30.5" y="29.2" width="3" height="1.2"/></g>` : "") +
+    (has("e") ? `<circle cx="19.6" cy="36.4" r="1.6" fill="#f5c542"/><circle cx="44.4" cy="36.4" r="1.6" fill="#f5c542"/>` : "");
+  return (avCache[i] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${bg}"/>${back}<path d="M9 64Q10 47 32 47Q54 47 55 64Z" fill="${sh}"/><rect x="27" y="40" width="10" height="10" fill="${sk}"/><path d="M27 46Q32 50 37 46V50Q32 53 27 50Z" fill="#0003"/>${face}${front}</svg>`);
+}
+const avOk = (a) => Number.isInteger(+a) && a !== null && a !== "" && +a >= 0 && +a < AV_N;
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const HK_GAP_UI = 1000; // مکث بین ورق‌ها (ms)
 const ERR = {
   auth: "نشست منقضی شده؛ بازی رو دوباره از داخل ربات باز کن", no_room: "این میز پیدا نشد (شاید بسته شده)", full: "میز پر است",
-  not_host: "فقط میزبان می‌تونه", turn: "نوبت تو نیست", follow: "باید هم‌خال بیاری", nocard: "این ورق دست تو نیست", bad: "درخواست نامعتبر",
+  not_host: "فقط میزبان می‌تونه", turn: "نوبت تو نیست", wait: "یه لحظه صبر کن…", follow: "باید هم‌خال بیاری", nocard: "این ورق دست تو نیست", bad: "درخواست نامعتبر",
   need_players: "چهار نفر لازمه", lobby_only: "فقط قبل از شروع ممکنه", closed: "این میز بسته شده", rate: "یواش‌تر! چند لحظه صبر کن",
   too_many: "چند میز باز داری؛ اول یکی رو ببند", not_seated: "تو سر این میز نیستی", server: "خطای سرور؛ دوباره امتحان کن",
 };
@@ -564,12 +670,12 @@ def("hakem", 400, () => { arp([523, 659, 784, 1047], "triangle", 0.07, 0.085, 0.
 // پخش ورق: اولین بار (۵ ورق) اول یه «فرفر» (ریفل) ورق‌ها، بعد ورق‌ها یکی‌یکی دور میز پخش می‌شن (نفر به نفر، با پَنِ چپ/راست)؛ هر ورق = «شِیک» + ضربه‌ی نرمِ نشستن روی میز
 const DEAL_PAN = [0, 0.55, 0, -0.55];
 function flick(pan, vol) { noise(0.055, vol, 6400, 0, { to: 2300, q: 1.4, pan }); noise(0.03, vol * 0.7, 1100, 0.035, { q: 0.7, pan }); beep(1900 + Math.random() * 500, 0.012, "square", 0.01, 0, { pan }); }
-def("deal", 500, (n) => {
+def("deal", 500, (n, me) => {
   const T = (ms, fn) => setTimeout(() => { if (sndOk()) fn(); }, ms); // زمان‌بندی با تایمر تا سقف همزمانیِ صدا پر نشه
   let t0 = 0;
   if (n <= 6) { for (let i = 0; i < 14; i++) T(i * 24, () => noise(0.022, 0.1 + 0.04 * Math.sin(i / 2), 2600 + i * 230, 0, { q: 1.1 })); t0 = 360; T(330, () => thud(140, 70, 0.1, 0.1)); }
   const step = n > 6 ? 40 : 52, total = n * 4;
-  for (let i = 0; i < total; i++) T(t0 + i * step, () => flick(DEAL_PAN[i % 4], 0.17 + ((i * 7) % 3) * 0.015));
+  for (let i = 0; i < total; i++) T(t0 + i * step, () => flick(DEAL_PAN[((i % 4) - Math.max(me | 0, 0) + 4) % 4], 0.17 + ((i * 7) % 3) * 0.015));
   T(t0 + total * step + 40, () => thud(165, 80, 0.12, 0.13));
 });
 def("sweep", 150, () => { noise(0.14, 0.1, 1700, 0, { to: 700 }); beep(300, 0.1, "sine", 0.045); });
@@ -683,9 +789,9 @@ async function enter(code, create) {
   S.code = code; S.v = null; S.handSig = ""; S.chatSeen = -1; S.stop = false;
   try {
     let r;
-    if (create) { S.code = ""; r = await api("create", {}); S.code = r.v.code; }
+    if (create) { S.code = ""; r = await api("create", {}); S.code = r.v.code; if (avOk(S.av)) { try { const r2 = await api("avatar", { av: S.av }); if (r2 && r2.v) r = r2; } catch (e) {} } }
     else {
-      try { r = await api("join", {}); }
+      try { r = await api("join", avOk(S.av) ? { av: S.av } : {}); }
       catch (e) { if (e.code === "full") r = await api("join", { spectate: 1 }); else throw e; }
     }
     lsSet("hk_last", S.code); applyView(r.v); S.lastPing = Date.now(); loop();
@@ -694,7 +800,7 @@ async function enter(code, create) {
 
 /* ═══════════ رندر ═══════════ */
 /* ───── زمین (تم میز): cfg.table از سرور → data-table روی <html> ───── */
-const TABLES = [["green", "سبز کلاسیک"], ["navy", "آبی شب"], ["royal", "قرمز سلطنتی"], ["wood", "چوب"], ["dark", "تیره ساده"], ["plum", "بنفش شاهانه"]];
+const TABLES = [["green", "سبز کلاسیک"], ["navy", "آبی شب"], ["royal", "قرمز سلطنتی"], ["wood", "چوب"], ["dark", "تیره ساده"], ["plum", "بنفش شاهانه"], ["persian", "🧶 فرش ایرانی"], ["kashan", "🧶 فرش کاشان"], ["esfahan", "🕌 کاشی اصفهان"], ["boteh", "✨ بته‌جقه"]];
 const tableId = (v) => { const t = v && v.cfg && v.cfg.table; return TABLES.some((x) => x[0] === t) ? t : "green"; }; // نسخه‌ی قدیمی/نامعتبر = پیش‌فرض
 function applyTheme(v) {
   const id = tableId(v), root = document.documentElement;
@@ -702,14 +808,56 @@ function applyTheme(v) {
   root.dataset.table = id;
   try { const bg = getComputedStyle(root).getPropertyValue("--bg").trim(); if (bg) { tg && tg.setHeaderColor && tg.setHeaderColor(bg); tg && tg.setBackgroundColor && tg.setBackgroundColor(bg); const m = document.querySelector('meta[name="theme-color"]'); m && m.setAttribute("content", bg); } } catch (e) {}
 }
+/* ═══════════ انیمیشن بُر زدن و پخش ورق ═══════════
+   ۱) دسته‌ی ورق وسط میز دو نیمه می‌شه و تو هم «ریفل» می‌شه  ۲) ورق‌ها یکی‌یکی دور میز (نفر به نفر) به سمت هر بازیکن پرواز می‌کنن
+   ۳) ورق‌های دستِ خودم همون لحظه که می‌رسن تو دست ظاهر می‌شن. زمان‌بندی با صدای sfx.deal یکیه (ریفل ۳۶۰ms بعد ورق‌ها با گام ۵۲/۴۰ms). */
+function dealAnim(prev, v, n, shuffle, delay) {
+  try {
+    if (document.hidden || !Element.prototype.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const tb = $("#table"), cn = $("#center"); if (!tb || !cn || v.me === undefined) return;
+    const tr = tb.getBoundingClientRect(), cr = cn.getBoundingClientRect();
+    const cx = cr.left + cr.width / 2 - tr.left, cy = cr.top + cr.height / 2 - tr.top;
+    const layer = el("div", "dealL"); tb.appendChild(layer);
+    const t0 = (delay || 0) + (shuffle ? 380 : 0), step = n > 6 ? 40 : 52, total = n * 4, A = (e, kf, o) => e.animate(kf, Object.assign({ fill: "forwards" }, o));
+    // دسته‌ی وسط
+    const deck = [];
+    for (let i = 0; i < 12; i++) {
+      const d = el("div", "dc dk"); layer.appendChild(d); deck.push(d);
+      const side = i % 2 ? 1 : -1, y = cy - i * 0.7;
+      if (shuffle) A(d, [{ transform: `translate(${cx + side * 38}px,${y}px) rotate(${side * 9}deg)` }, { transform: `translate(${cx + side * 36}px,${y - 16}px) rotate(${side * 5}deg)`, offset: .4 }, { transform: `translate(${cx}px,${y}px) rotate(${(i % 3 - 1) * 2}deg)` }], { duration: 210, delay: (delay || 0) + i * 12, easing: "ease-in-out" });
+      else A(d, [{ transform: `translate(${cx}px,${y + 10}px) scale(.8)`, opacity: 0 }, { transform: `translate(${cx}px,${y}px) rotate(${(i % 3 - 1) * 2}deg)`, opacity: 1 }], { duration: 160, delay: (delay || 0) + i * 8 });
+      A(d, [{ opacity: 1 }, { opacity: 0 }], { duration: 120, delay: t0 + Math.round(i * total * step / 12) + 160, easing: "linear" });
+    }
+    // ورق‌های پرنده: نفر به نفر
+    const me = Math.max(v.me, 0);
+    for (let i = 0; i < total; i++) {
+      const seatAbs = i % 4, r = (seatAbs - me + 4) % 4, st = $(".seat.p" + r, tb); if (!st) continue;
+      const sr = st.getBoundingClientRect(), tx = sr.left + sr.width / 2 - tr.left, ty = sr.top + sr.height / 2 - tr.top + (r === 0 ? 6 : 0);
+      const c = el("div", "dc"); layer.appendChild(c);
+      const r0 = (i * 37 % 21) - 10, r1 = (i * 53 % 61) - 30 + (r === 1 ? 20 : r === 3 ? -20 : 0);
+      A(c, [{ transform: `translate(${cx}px,${cy - 4}px) rotate(${r0}deg) scale(1)`, opacity: 1 }, { transform: `translate(${cx + (tx - cx) * .55}px,${cy + (ty - cy) * .55 - 18}px) rotate(${r0 + (r1 - r0) * .5}deg) scale(.82)`, opacity: 1, offset: .55 }, { transform: `translate(${tx}px,${ty}px) rotate(${r1}deg) scale(.5)`, opacity: 1, offset: .86 }, { transform: `translate(${tx}px,${ty}px) rotate(${r1}deg) scale(.4)`, opacity: 0 }], { duration: 430, delay: t0 + i * step, easing: "cubic-bezier(.3,.7,.4,1)" });
+    }
+    const end = t0 + total * step + 650;
+    setTimeout(() => layer.remove(), end);
+    // ورق‌های دست خودم: بعد از رسیدن ورق، کم‌کم ظاهر می‌شن
+    const base = new Set(v.phase === "trump" ? [] : (prev && prev.hand) || []);
+    S.dealPlan = { start: performance.now(), t0, step, me, base, k: new Map(), end: performance.now() + end };
+  } catch (e) {}
+}
+function dealHook(prev, v) { // قبل از رسم نما صدا زده می‌شه تا ورق‌های تازه‌ی دست از همون اول مخفی بمونن
+  if (!prev || prev.code !== v.code || v.phase === "lobby" || prev.phase === "lobby") return;
+  if (v.phase === "trump" && prev.phase !== "trump") dealAnim(prev, v, 5, true, 0);
+  else if (v.trump && !prev.trump && v.round === prev.round) dealAnim(prev, v, 8, false, 520);
+}
 function render(prev, v) {
   applyTheme(v);
+  try { dealHook(prev, v); } catch (e) {}
   renderScreen(prev, v);
   try { soundEvents(prev, v); } catch (e) {}
 }
 function renderScreen(prev, v) {
   if (v.phase === "closed") { toast("این میز بسته شد"); goHome(); return; }
-  if (v.phase === "lobby") { show("lobby"); renderLobby(v); $$(".ov").forEach((o) => o.id !== "ovRules" && o.classList.remove("on")); $("#trumpSheet").classList.remove("on"); return; }
+  if (v.phase === "lobby") { show("lobby"); renderLobby(v); $$(".ov").forEach((o) => o.id !== "ovRules" && o.id !== "ovAv" && o.classList.remove("on")); $("#trumpSheet").classList.remove("on"); return; }
   show("game"); renderGame(prev, v); renderOverlays(prev, v);
 }
 const teamOf = (s) => s & 1;
@@ -737,9 +885,9 @@ function soundEvents(prev, v) {
   if (v.phase === "lobby" || prev.phase === "lobby") return;
   let at = 0; // تأخیرِ رویدادهای بعدی تو همین نما (تا روی هم نیفتن)
   // ── پخش شدن ورق‌ها: ۵ ورق اول (شروع دور) ──
-  if (v.phase === "trump" && prev.phase !== "trump") { sfx.deal(5); at = 450; }
+  if (v.phase === "trump" && prev.phase !== "trump") { sfx.deal(5, me); at = 450; }
   // ── انتخاب/اعلام حکم برای همه + پخش بقیه‌ی ورق‌ها ──
-  if (v.trump && !prev.trump && v.round === prev.round) { Q(at, () => sfx.trump()); Q(at + 520, () => sfx.deal(8)); at += 1000; }
+  if (v.trump && !prev.trump && v.round === prev.round) { Q(at, () => sfx.trump()); Q(at + 520, () => sfx.deal(8, me)); at += 1000; }
   // ── ورق‌های تازه‌ی روی میز ──
   const ls = lastSig(v), doneNew = ls !== lastSig(prev) && v.last, seen = new Set(prev.trick.map((x) => x.c));
   const order = doneNew ? v.last.cards.map((x) => ({ s: x.s, c: x.c })).concat(v.trick.filter((x) => !v.last.cards.some((y) => y.c === x.c))) : v.trick;
@@ -791,7 +939,9 @@ function slotHtml(v, i) {
   const on = p.bot || S.on.has(p.uid);
   const tags = [mine ? "<b>تو</b>" : "", v.host === i ? "👑 میزبان" : "", p.bot ? "🤖 ربات" : ""].filter(Boolean).join(" • ");
   const x = amHost && !mine ? `<button class="x" data-a="${p.bot ? "unbot" : "kick"}" data-s="${i}">✕</button>` : "";
-  return `${x}<div class="av" style="--c:${p.bot ? "#58708a" : `hsl(${hue(p.uid)} 55% 42%)`}">${p.bot ? "🤖" : esc(initial(p.name))}<span class="dot ${on ? "on" : ""}"></span></div><div class="nm">${esc(p.name)}</div><div class="tags">${tags}</div>${pickBtn ? `<div class="acts">${pickBtn}</div>` : ""}`;
+  const inner = p.bot ? "🤖" : avOk(p.av) ? avSvg(p.av) : esc(initial(p.name)), avCss = `--c:${p.bot ? "#58708a" : `hsl(${hue(p.uid)} 55% 42%)`}`;
+  const avEl = mine ? `<button class="av avbtn" data-a="avpick" style="${avCss}" aria-label="تغییر آواتار">${inner}<span class="edit">✏️</span><span class="dot ${on ? "on" : ""}"></span></button>` : `<div class="av" style="${avCss}">${inner}<span class="dot ${on ? "on" : ""}"></span></div>`;
+  return `${x}${avEl}<div class="nm">${esc(p.name)}</div><div class="tags">${tags}</div>${pickBtn ? `<div class="acts">${pickBtn}</div>` : ""}`;
 }
 function renderLobby(v) {
   const host = v.me >= 0 && v.host === v.me, c = v.cfg;
@@ -876,7 +1026,7 @@ function renderGame(prev, v) {
     s.className = "seat p" + pos + " " + (teamOf(i) === myT ? "us" : "them") + (v.turn === i && live ? " turn" : "") + (S.pl && S.pl.i === i && Date.now() < S.pl.until ? " played" : "");
     s.dataset.i = i;
     if (!p) continue;
-    const av = $(".av", s); const bl = p.bot ? botLook(v, i) : null; av.style.setProperty("--c", bl ? bl.c : `hsl(${hue(p.uid)} 55% 42%)`); $(".ch", s).textContent = bl ? bl.ch : initial(p.name);
+    const av = $(".av", s); const bl = p.bot ? botLook(v, i) : null; av.style.setProperty("--c", bl ? bl.c : `hsl(${hue(p.uid)} 55% 42%)`); { const ch = $(".ch", s), ai = !p.bot && avOk(p.av) ? +p.av : -1; if (ai >= 0) { if (ch.dataset.av !== String(ai)) { ch.className = "ch img"; ch.innerHTML = avSvg(ai); ch.dataset.av = ai; } } else { ch.className = "ch"; ch.dataset.av = ""; ch.textContent = bl ? bl.ch : initial(p.name); } }
     $(".nm", s).textContent = p.name + (v.me === i ? " (تو)" : "");
     $(".crown", s).style.display = v.hakem === i && v.phase !== "ace" ? "block" : "none";
     const cnt = $(".cnt", s); cnt.innerHTML = pos === 0 || !live ? "" : `<i></i>${fa(p.n)}`;
@@ -890,6 +1040,7 @@ function renderGame(prev, v) {
   else st.textContent = v.me < 0 ? "👀 تماشاچی" : "";
   // نوار «ربات جای تو»
   const mp = v.me >= 0 ? v.seats[v.me] : null;
+  $("#qe").classList.toggle("show", v.me >= 0); if (v.me < 0) $("#qe").classList.remove("open");
   { const ab = $("#autoBar"), on = !!(mp && mp.auto && !mp.bot); if (on && !ab.classList.contains("on")) haptic("medium"); ab.classList.toggle("on", on); }
   renderCenter(prev, v); renderHand(prev, v); renderChat(prev, v);
   // لرزش (صداها تو soundEvents)
@@ -947,7 +1098,12 @@ function layoutHand(n) {
   h.style.setProperty("--cw", cw + "px"); return cw;
 }
 function renderHand(prev, v) {
-  const h = $("#hand"), myTurn = v.phase === "play" && v.me >= 0 && v.turn === v.me;
+  const h = $("#hand");
+  // مکثِ کوتاه بین ورق‌ها: بعد از ورقِ نفر قبلی، ~۱ ثانیه صبر می‌کنیم تا همه ببینن چی انداخته (سرور هم همینو چک می‌کنه)
+  const turnRaw = v.phase === "play" && v.me >= 0 && v.turn === v.me;
+  const gapLeft = turnRaw && v.trick.length > 0 && v.trick.length < 4 ? Math.max(0, v.turnAt + HK_GAP_UI - (Date.now() + S.off)) : 0;
+  clearTimeout(S.gapT); if (gapLeft > 0) S.gapT = setTimeout(() => { S.handSig = ""; if (S.v) renderHand(null, S.v); }, gapLeft + 25);
+  const myTurn = turnRaw && gapLeft <= 0;
   const hand = suitSorted(v.hand, v.trump), legal = new Set(v.legal);
   const sig = hand.join() + "|" + (myTurn ? v.legal.join() : "") + "|" + myTurn + "|" + h.clientWidth;
   if (sig === S.handSig) return; S.handSig = sig;
@@ -955,6 +1111,12 @@ function renderHand(prev, v) {
   const cw = layoutHand(hand.length); h.innerHTML = "";
   hand.forEach((c, i) => {
     const d = cardEl(c); if (i) d.style.marginLeft = (-cw * 0.5) + "px";
+    const dp = S.dealPlan;
+    if (dp && performance.now() < dp.end && !dp.base.has(c)) { // ورقِ تازه‌ی پخش‌شده: وقتی ورقِ پرنده می‌رسه ظاهر می‌شه
+      if (!dp.k.has(c)) dp.k.set(c, dp.k.size);
+      const wait = dp.start + dp.t0 + (dp.k.get(c) * 4 + dp.me) * dp.step + 330 - performance.now();
+      if (wait > 0) d.style.animation = `dealin .34s ease-out ${Math.round(wait)}ms backwards`;
+    }
     if (myTurn) d.classList.add(legal.has(c) ? "ok" : "dim");
     if (c === S.sel) d.classList.add("sel");
     d.onclick = () => { if (Date.now() - S.noClick < 350) return; onCard(c, d, myTurn, legal); };
@@ -1028,7 +1190,7 @@ function startDrag(e, c, d) {
 }
 async function onCard(c, d, myTurn, legal) {
   const v = S.v; if (!v || v.phase !== "play") return;
-  if (!myTurn) { if (v.me >= 0) toast(v.turn >= 0 ? "هنوز نوبتت نیست" : "صبر کن…"); return; }
+  if (!myTurn) { if (v.me >= 0) toast(v.turn === v.me ? "یه لحظه صبر کن…" : v.turn >= 0 ? "هنوز نوبتت نیست" : "صبر کن…"); return; }
   if (!legal.has(c)) { sfx.deny(); d.classList.add("shake"); setTimeout(() => d.classList.remove("shake"), 320); toast("باید هم‌خال بیاری (" + SNAME[v.trick[0].c[0]] + ")"); haptic("rigid"); return; }
   if (S.sel === c || quick) {
     if (S.busy || S.mine.size) return; // درخواست قبلی هنوز در راهه: لمسِ تکراری نه صدا داره نه درخواست
@@ -1043,7 +1205,7 @@ function renderChat(prev, v) {
   if (fresh.some((m) => v.me !== m.seat)) sfx.chat();
   fresh.forEach((m) => {
     const s = $(".seat.p" + relPos(v, m.seat)); if (!s) return;
-    const b = el("div", "bub"); b.textContent = m.t; s.appendChild(b); setTimeout(() => b.remove(), 4300);
+    const b = el("div", "bub" + (/^[\p{Extended_Pictographic}\u200d\ufe0f]{1,3}$/u.test(m.t) ? " emo" : "")); b.textContent = m.t; s.appendChild(b); setTimeout(() => b.remove(), 4300);
     if (!$("#ovChat").classList.contains("on") && v.me !== m.seat) { const bd = $("#chatBadge"); bd.style.display = "block"; bd.textContent = fa((+bd.textContent.replace(/\D/g, "") || 0) + 1); }
   });
   S.chatSeen = maxId;
@@ -1127,6 +1289,7 @@ function openMenu() {
   const v = S.v, host = v && v.me >= 0 && v.host === v.me;
   $("#menuBox").innerHTML = `<h3>منو</h3>
     <button data-m="share">📨 دعوت دوستان به این میز</button><button data-m="copy">🔗 کپی لینک / کد: ${esc(v ? v.code : "")}</button>
+    <button data-m="avatar">🧑‍🎤 تغییر آواتار</button>
     <button data-m="snd">${soundOn ? "🔊 صدا: روشن" : "🔇 صدا: خاموش"}</button>
     <button data-m="quick">${quick ? "👆 بازی با یک لمس: روشن" : "👆 بازی با یک لمس: خاموش (دو لمس)"}</button>
     <button data-m="rules">📖 قوانین</button>
@@ -1155,6 +1318,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button"); if (!t) return;
   const id = t.id, a = t.dataset.a;
+  if (a === "avpick") return openAv(); if (a === "avclose") return $("#ovAv").classList.remove("on"); if (t.dataset.av !== undefined) return setAv(+t.dataset.av);
   if (a === "pick") {
     const i = +t.dataset.s;
     if (S.pick < 0) { S.pick = i; return renderLobby(S.v); }
@@ -1174,6 +1338,7 @@ document.addEventListener("click", (e) => {
     else if (m === "snd") { soundOn = !soundOn; lsSet("hk_snd", soundOn ? "1" : "0"); toast(soundOn ? "صدا روشن شد" : "صدا خاموش شد"); if (soundOn) { unlockAudio(); sfx.click("pri"); } }
     else if (m === "quick") { quick = !quick; lsSet("hk_quick", quick ? "1" : "0"); toast(quick ? "حالا با یک لمس ورق می‌زنی" : "حالا با دو لمس ورق می‌زنی"); }
     else if (m === "rules") $("#ovRules").classList.add("on");
+    else if (m === "avatar") openAv();
     else if (m === "end") { if (confirm("میز برای همه بسته بشه؟")) act("end").then(() => goHome()); }
     else if (m === "leave") { if (confirm("از بازی خارج می‌شی؟ (ربات جات بازی می‌کنه)")) { act("leave").then(() => goHome()); } }
     return;
@@ -1185,6 +1350,7 @@ document.addEventListener("click", (e) => {
     case "rlClose": return $("#ovRules").classList.remove("on");
     case "lbShare": return shareLink();
     case "lbCopy": return copyText((S.v && S.v.link) || S.code);
+    case "hAv": return openAv();
     case "lbStart": return act("start", { fill: S.v.seats.filter(Boolean).length < 4 ? 1 : 0 });
     case "lbLeave": return act("leave").then(() => goHome());
     case "btnBack": return act("back");
@@ -1202,13 +1368,40 @@ document.addEventListener("click", (e) => {
 });
 $("#chIn").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#chSend").click(); });
 $$(".ov").forEach((o) => o.addEventListener("click", (e) => { if (e.target === o && o.id !== "ovRound" && o.id !== "ovAce") o.classList.remove("on"); }));
-$("#chEm").innerHTML = ["👏", "😂", "😮", "😡", "🔥", "🙏", "😎", "💔"].map((x) => `<button>${x}</button>`).join("");
-$("#chPh").innerHTML = ["آفرین! 👌", "عجله کن ⏱", "حکمت چی بود؟", "وای نه 😅", "ایول شریک!", "بازی خوبی بود"].map((x) => `<button>${x}</button>`).join("");
+const EMO = ["👏", "😂", "😮", "😡", "🔥", "😎", "🙏", "💔"], EMO_MORE = ["👍", "🤝", "😍", "😭"];
+const PHRASES = [
+  "آفرین! 👌", "دمت گرم 🔥", "ایول شریک! 🤝", "چه دستی بود! 😍", "عالی بازی کردی 👏", "حکم رو عالی زدی",
+  "عجله کن ⏱", "یه لحظه صبر کن", "حکمت چی بود؟", "خال حکم رو بزن 👑", "مراقب باش ⚠️", "پاس بده شریک",
+  "حکم رو بریدم 😎", "کوت می‌کنیم! 🧹", "وای نه 😅", "شانس آوردی 😏", "اشتباه شد 🙈", "نزدیک بود 😬",
+  "جدی؟! 😳", "خدا رحم کنه 🙏", "بازی خوبی بود 🤝", "یه دست دیگه؟ 🔁", "خسته نباشید ✌️", "من برم، خداحافظ 👋",
+];
+$("#chEm").innerHTML = [...EMO, ...EMO_MORE].map((x) => `<button>${x}</button>`).join("");
+$("#chPh").innerHTML = PHRASES.map((x) => `<button>${x}</button>`).join("");
+$("#qeRow").innerHTML = EMO.map((x) => `<button>${x}</button>`).join("");
+$("#qe").addEventListener("click", (e) => {
+  const b = e.target.closest("button"), q = $("#qe"); if (!b) return;
+  const close = () => { q.classList.remove("open"); clearTimeout(S.qeT); };
+  if (b.id === "qeT") { const open = !q.classList.contains("open"); close(); if (open) { q.classList.add("open"); S.qeT = setTimeout(close, 5000); haptic("selection"); } return; }
+  const now = Date.now(); if (now - (S.qeAt || 0) < 1500) return; // جلوگیری از اسپم
+  S.qeAt = now; haptic("light"); act("chat", { text: b.textContent }); close();
+});
 addEventListener("resize", () => { S.handSig = ""; if (S.v && S.v.phase !== "lobby") renderHand(null, S.v); });
+
+function myAv() { const v = S.v, p = v && v.me >= 0 ? v.seats[v.me] : null; return p && avOk(p.av) ? +p.av : avOk(S.av) ? +S.av : -1; }
+function openAv() {
+  const cur = myAv(), btn = (i) => `<button class="avo ${i === cur ? "sel" : ""}" data-av="${i}" aria-label="آواتار ${i + 1}">${avSvg(i)}</button>`;
+  $("#avBox").innerHTML = `<h3>آواتار من</h3><div class="avh">آقایان</div><div class="avgrid">${[0, 1, 2, 3, 4, 5, 6, 7].map(btn).join("")}</div><div class="avh">خانم‌ها</div><div class="avgrid">${[8, 9, 10, 11, 12, 13, 14, 15].map(btn).join("")}</div><button class="btn" data-a="avclose" style="width:100%">بستن</button>`;
+  $("#ovAv").classList.add("on");
+}
+async function setAv(i) {
+  S.av = i; lsSet("hk_av", String(i)); $("#ovAv").classList.remove("on");
+  if (S.code && S.v && S.v.me >= 0) await act("avatar", { av: i }); else toast("آواتار انتخاب شد 👍");
+}
+S.av = avOk(lsGet("hk_av")) ? +lsGet("hk_av") : -1;
 
 /* ═══════════ شروع ═══════════ */
 (async function init() {
-  const code = startCode() || (lsGet("hk_last") || "");
+const code = startCode() || (lsGet("hk_last") || "");
   if (code) {
     // با لینک دعوت: مستقیم وارد میز؛ بدون لینک: فقط اگه میز قبلی هنوز زنده‌ست
     if (startCode()) return enter(code, false);
