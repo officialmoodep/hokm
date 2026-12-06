@@ -5,7 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b1a12">
 <title>حکم</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+/* اسکریپت Mini App تلگرام: بدون مسدود کردن صفحه (اگه telegram.org فیلتر یا کند باشه صفحه معطل نمی‌مونه).
+   اول نسخه‌ی کنار همین صفحه (telegram-web-app.js؛ اختیاری)، بعد telegram.org. بدون هیچ‌کدوم هم بازی از initData تو آدرس کار می‌کنه. */
+(function () {
+  var srcs = ["telegram-web-app.js", "https://telegram.org/js/telegram-web-app.js"], i = 0;
+  function next() {
+    if (window.Telegram && window.Telegram.WebApp) return;
+    if (i >= srcs.length) return;
+    var s = document.createElement("script"); s.async = true; s.src = srcs[i++];
+    s.onload = function () { if (window.Telegram && window.Telegram.WebApp) { if (window.__tgReady) window.__tgReady(); } else next(); };
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
 <style>
 :root{
   --bg:#0b1a12; --panel:#13251b; --panel2:#1a3226; --line:#ffffff1f; --txt:#f2f6f3; --mut:#9db3a5;
@@ -229,8 +244,16 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
 @keyframes blink{50%{opacity:.55}}
 #mine{padding:0 6px 8px;direction:ltr}
 #hand{display:flex;justify-content:center;height:calc(var(--cw)*1.4 + 20px);align-items:flex-end;padding-top:18px}
-.autoBar{display:none;background:#ff9f1a;color:#2b1700;padding:8px 12px;text-align:center;font-weight:800;font-size:13px;direction:rtl}
-.autoBar.on{display:flex;justify-content:space-between;align-items:center;gap:8px}
+/* وقتی ربات جای بازیکن بازی می‌کنه: کارت بزرگ و واضح روی جای ورق‌های دست، با دکمه‌ی درشت «برگشتم به بازی» */
+.autoBar{display:none;position:absolute;left:10px;right:10px;bottom:10px;z-index:45;direction:rtl;text-align:center;flex-direction:column;align-items:stretch;gap:8px;padding:14px 14px 12px;border-radius:20px;background:linear-gradient(180deg,#2b1a05f2,#170e03f7);border:2px solid #ff9f1a;box-shadow:0 8px 30px #000c,0 0 26px 2px #ff9f1a88;animation:abglow 1.6s ease-in-out infinite}
+.autoBar.on{display:flex;animation:abin .35s cubic-bezier(.2,.9,.3,1.2),abglow 1.6s ease-in-out .35s infinite}
+.autoBar .ab-t{font-size:16px;font-weight:800;color:#ffd9a0;line-height:1.6}
+.autoBar .ab-t b{font-size:22px;vertical-align:middle;margin-inline-start:4px}
+.autoBar .ab-s{font-size:13px;color:#e9d4b3;line-height:1.6}
+.autoBar #btnBack{width:100%;font-size:18px;font-weight:800;padding:14px 16px;border-radius:16px;box-shadow:0 4px 16px #e2a52c88;animation:abbtn 1.2s ease-in-out infinite}
+@keyframes abin{from{transform:translateY(40px) scale(.9);opacity:0}}
+@keyframes abglow{50%{box-shadow:0 8px 30px #000c,0 0 38px 6px #ff9f1acc}}
+@keyframes abbtn{50%{transform:scale(1.03)}}
 
 /* ───────── ورق ───────── */
 .card{width:var(--cw);aspect-ratio:5/7;background:linear-gradient(160deg,#fff,#f3f1ea);border-radius:calc(var(--cw)*.12);position:relative;color:#16181c;box-shadow:0 2px 6px #0007;border:1px solid #0003;flex:none;direction:ltr;font-family:Arial,Helvetica,sans-serif;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none}
@@ -374,7 +397,7 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
 
   <!-- بازی -->
   <section id="game" class="screen">
-    <div class="autoBar" id="autoBar"><span>🤖 ربات جای تو بازی می‌کرد</span><button class="btn sm gold" id="btnBack">برگشتم</button></div>
+    <div class="autoBar" id="autoBar"><div class="ab-t"><b>🤖</b> الان ربات داره جات بازی می‌کنه</div><div class="ab-s">برای اینکه دوباره خودت بازی کنی، این دکمه رو بزن 👇</div><button class="btn gold" id="btnBack">▶ برگشتم به بازی</button></div>
     <div id="hud">
       <div class="score">
         <div class="sc us"><div class="l"><b>ما</b><span id="rnd"></span></div><div style="display:flex;align-items:center"><span class="p" id="scUs">0</span><span class="tk" id="tkUs">0</span></div></div>
@@ -422,9 +445,19 @@ const FUNCTION_URL = "https://hqsjoolraxqftnzypyuz.supabase.co/functions/v1/tele
 
 const Q = new URLSearchParams(location.search);
 const DEV = Q.get("dev"); // فقط برای تست محلی؛ سرور واقعی هدر dev رو رد می‌کنه
-const API = ((DEV && Q.get("api")) || FUNCTION_URL).replace(/\/+$/, "") + "/hk/";
-const tg = window.Telegram && window.Telegram.WebApp;
-try { tg && tg.ready(); tg && tg.expand(); tg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); tg && tg.setHeaderColor && tg.setHeaderColor("#0b1a12"); tg && tg.setBackgroundColor && tg.setBackgroundColor("#0b1a12"); } catch (e) {}
+/* آدرس‌های جایگزین (آینه) برای وقتی که آدرس اصلی (supabase.co) تو شبکه‌ی کاربر فیلتره و فقط پروکسی تلگرام داره.
+   اینجا آدرس پروکسی خودت (مثلاً دامنه‌ی Cloudflare Worker؛ فایل proxy-worker.js) رو بذار، مثل: "https://hk.example.com" (بدون اسلش آخر). */
+const API_MIRRORS = [];
+const trimU = (u) => String(u).replace(/\/+$/, "");
+const APIS = [...new Set(((DEV && Q.get("api")) ? [Q.get("api")] : [FUNCTION_URL, ...API_MIRRORS]).map(trimU))];
+let apiIdx = 0; try { const sv = localStorage.getItem("hk_api"); const k = APIS.indexOf(sv); if (k > 0) apiIdx = k; } catch (e) {} // آدرسی که دفعه‌ی قبل جواب داده، اول امتحان می‌شه
+const tgNow = () => window.Telegram && window.Telegram.WebApp;
+let tg = tgNow();
+function tgSetup() {
+  tg = tgNow();
+  try { tg && tg.ready(); tg && tg.expand(); tg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); tg && tg.setHeaderColor && tg.setHeaderColor("#0b1a12"); tg && tg.setBackgroundColor && tg.setBackgroundColor("#0b1a12"); } catch (e) {}
+}
+tgSetup(); window.__tgReady = tgSetup; // اگه اسکریپت تلگرام دیرتر لود شد، همون موقع راه‌اندازی می‌شه
 
 function tgInit() {
   if (DEV) return "dev:" + DEV.split(":")[0] + ":" + encodeURIComponent(DEV.split(":")[1] || "تست");
@@ -580,24 +613,37 @@ def("online", 3000, () => arp([523, 784], "sine", 0.06, 0.1, 0.2));
 /* ═══════════ شبکه ═══════════ */
 const S = { code: "", v: null, off: 0, lastPing: 0, timer: null, stop: false, busy: false, sel: "", handSig: "", chatSeen: -1, on: new Set(), roundKey: "", aceKey: "", sweeping: false, netBad: 0, pick: -1, sndGen: 0, mine: new Set(), tmKey: "", tmRem: false, tmTick: 99, lastSig: "", netDown: false, pl: null, noClick: 0, dragCard: "", drag: false };
 async function api(act, body, quiet) {
-  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 12000);
-  try {
-    const r = await fetch(API + act, { method: "POST", headers: { "content-type": "application/json", "x-tg-init": tgInit() }, body: JSON.stringify(Object.assign({ code: S.code }, body || {})), signal: ctl.signal });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || j.error) { const e = new Error(j.error || "net"); e.code = j.error || "net"; e.status = r.status; throw e; }
-    S.netBad = 0; $("#net").style.display = "none";
-    if (S.netDown) { S.netDown = false; sfx.online(); } // وصل شدنِ دوباره
-    return j;
-  } catch (e) {
-    if (e.name === "AbortError" || e.code === "net" || e instanceof TypeError) { if (++S.netBad >= 2) { $("#net").style.display = "block"; if (!S.netDown) { S.netDown = true; sfx.offline(); } } const x = new Error("net"); x.code = "net"; throw x; }
-    throw e;
-  } finally { clearTimeout(to); }
+  const payload = JSON.stringify(Object.assign({ code: S.code }, body || {}));
+  const multi = APIS.length > 1, tmo = multi ? 7000 : 12000;
+  let lastErr = null;
+  for (let k = 0; k < APIS.length; k++) {
+    const idx = (apiIdx + k) % APIS.length, ctl = new AbortController(), to = setTimeout(() => ctl.abort(), tmo);
+    try {
+      const r = await fetch(APIS[idx] + "/hk/" + act, { method: "POST", headers: { "content-type": "application/json", "x-tg-init": tgInit() }, body: payload, signal: ctl.signal });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.error) { const e = new Error(j.error || "net"); e.code = j.error || "net"; e.status = r.status; throw e; }
+      if (idx !== apiIdx) { apiIdx = idx; try { localStorage.setItem("hk_api", APIS[idx]); } catch (e2) {} } // این آدرس کار کرد؛ دفعه‌های بعد اول همین
+      S.netBad = 0; $("#net").style.display = "none";
+      if (S.netDown) { S.netDown = false; sfx.online(); } // وصل شدنِ دوباره
+      return j;
+    } catch (e) {
+      lastErr = e;
+      const netErr = e.name === "AbortError" || e.code === "net" || e instanceof TypeError;
+      if (netErr && (!e.status || e.status >= 500) && k < APIS.length - 1) continue; // خطای شبکه (نه جواب سرور): آدرس بعدی
+      break;
+    } finally { clearTimeout(to); }
+  }
+  const e = lastErr;
+  if (e.name === "AbortError" || e.code === "net" || e instanceof TypeError) { if (++S.netBad >= 2) { $("#net").style.display = "block"; if (!S.netDown) { S.netDown = true; sfx.offline(); } } const x = new Error("net"); x.code = "net"; throw x; }
+  throw e;
 }
 async function act(name, body) {
-  if (S.busy) return null; S.busy = true;
+  const had = S.busy;
+  if (had && name !== "back") return null; // «برگشتم» بی‌خطره (تکراری هم اشکالی نداره)؛ پس وسط یه درخواست دیگه هم نادیده گرفته نمی‌شه
+  S.busy = true;
   try { const r = await api(name, body); if (r.v) applyView(r.v); return r; }
   catch (e) { if (e.code !== "net") { toast(ERR[e.code] || "خطا: " + e.code); if (e.code === "no_room" || e.code === "closed") goHome(); } else toast("اتصال برقرار نیست"); return null; }
-  finally { S.busy = false; }
+  finally { if (!had) S.busy = false; }
 }
 function applyView(v) {
   if (S.v && v.code === S.v.code && v.ver < S.v.ver) return; // پاسخ کهنه
@@ -844,7 +890,7 @@ function renderGame(prev, v) {
   else st.textContent = v.me < 0 ? "👀 تماشاچی" : "";
   // نوار «ربات جای تو»
   const mp = v.me >= 0 ? v.seats[v.me] : null;
-  $("#autoBar").classList.toggle("on", !!(mp && mp.auto && !mp.bot));
+  { const ab = $("#autoBar"), on = !!(mp && mp.auto && !mp.bot); if (on && !ab.classList.contains("on")) haptic("medium"); ab.classList.toggle("on", on); }
   renderCenter(prev, v); renderHand(prev, v); renderChat(prev, v);
   // لرزش (صداها تو soundEvents)
   if (prev && prev !== v && prev.code === v.code && myTurn && !(prev.turn === v.me && (prev.phase === v.phase || (prev.phase === "trump" && v.phase === "play")))) haptic("medium");
