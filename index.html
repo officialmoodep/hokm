@@ -181,13 +181,16 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
 @keyframes bub{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}8%{opacity:1;transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0}}
 .seat.p3 .bub,.seat.p1 .bub{animation-name:bub2}
 @keyframes bub2{0%{opacity:0;transform:scale(.8)}8%{opacity:1;transform:scale(1)}85%{opacity:1}100%{opacity:0}}
-/* دسته‌ی دست‌های بُرده‌شده‌ی هر تیم (گوشه‌ی میز، کوچیک و بی‌مزاحمت) */
-.pile{position:absolute;z-index:2;width:30px;height:46px;pointer-events:none;opacity:.95;transition:opacity .3s}
-.pile.us{left:10px;bottom:10px;--c:var(--us)}.pile.them{right:10px;top:10px;--c:var(--them)}
-.pile.z{opacity:.35}
+/* دسته‌ی دست‌های بُرده‌شده: کنار صندلیِ خودِ تیم (ما = بالای صندلی من، آنها = زیر صندلی حریفِ سمت راست) + برچسب */
+.pile{position:absolute;z-index:0;width:62px;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;opacity:.97;transition:opacity .3s}
+.pile.us{left:50%;bottom:56px;transform:translateX(-50%);--c:var(--us)}
+.pile.them{right:19px;top:calc(50% + 50px);--c:var(--them)}
+.pile.z{opacity:.4}
+.pile .pk{position:relative;width:26px;height:36px}
 .pile .stk{position:absolute;inset:0}
-.pile .stk i{position:absolute;left:0;width:22px;height:30px;border-radius:4px;background:repeating-linear-gradient(45deg,var(--tb-back1),var(--tb-back1) 3px,var(--tb-back2) 3px,var(--tb-back2) 6px);border:1px solid var(--tb-backl);box-shadow:0 1px 3px #0009}
-.pile b{position:absolute;right:-4px;top:-6px;min-width:19px;height:19px;border-radius:10px;background:var(--c);color:#fff;font:800 12px/19px var(--font);text-align:center;padding:0 4px;box-shadow:0 0 0 2px #000a}
+.pile .stk i{position:absolute;left:0;width:24px;height:33px;border-radius:4px;background:repeating-linear-gradient(45deg,var(--tb-back1),var(--tb-back1) 3px,var(--tb-back2) 3px,var(--tb-back2) 6px);border:1px solid var(--tb-backl);box-shadow:0 1px 3px #0009}
+.pile b{position:absolute;right:-9px;top:-7px;min-width:20px;height:20px;border-radius:10px;background:var(--c);color:#fff;font:800 12px/20px var(--font);text-align:center;padding:0 4px;box-shadow:0 0 0 2px #000a;z-index:2}
+.pile .lb{font-size:10px;font-weight:800;color:#fff;background:var(--c);border-radius:8px;padding:0 7px;line-height:15px;white-space:nowrap;direction:rtl;box-shadow:0 1px 3px #0008}
 .pile.bump b{animation:pbump .5s ease-out}
 .pile.bump .stk i:last-child{animation:pdrop .45s cubic-bezier(.2,.8,.3,1.2)}
 @keyframes pbump{40%{transform:scale(1.45)}}
@@ -383,9 +386,9 @@ svg.su{width:1em;height:1em;display:inline-block;vertical-align:-.12em;fill:curr
       <button class="ib" id="bMenu">☰</button>
     </div>
     <div id="table">
+      <div class="pile us z" id="pileUs"><div class="pk"><div class="stk"></div><b>۰</b></div><span class="lb">دست‌های ما</span></div>
+      <div class="pile them z" id="pileThem"><div class="pk"><div class="stk"></div><b>۰</b></div><span class="lb">دست‌های آنها</span></div>
       <div id="center"></div>
-      <div class="pile us z" id="pileUs"><div class="stk"></div><b>۰</b></div>
-      <div class="pile them z" id="pileThem"><div class="stk"></div><b>۰</b></div>
     </div>
     <div id="status"></div>
     <div class="sheet" id="trumpSheet"><b>حاکمی! با ۵ ورقت حکم رو انتخاب کن 👑</b><div class="suitpick" id="suitPick"></div></div>
@@ -525,7 +528,17 @@ def("cardMine", 40, () => { noise(0.07, 0.26, 2100); thud(230, 90, 0.09, 0.28); 
 def("cardOther", 40, (pan) => { noise(0.05, 0.15, 3500, 0, { pan }); beep(340, 0.05, "triangle", 0.045, 0, { pan }); });
 def("aceCard", 60, () => { noise(0.04, 0.14, 4300); beep(880, 0.05, "triangle", 0.045); });
 def("hakem", 400, () => { arp([523, 659, 784, 1047], "triangle", 0.07, 0.085, 0.2); noise(0.35, 0.07, 6500, 0.1); });
-def("deal", 500, (n) => { for (let i = 0; i < n; i++) noise(0.035, 0.13, 3800 + ((i * 517) % 1100), i * (n > 6 ? 0.045 : 0.07)); thud(160, 80, 0.1, 0.12, n * (n > 6 ? 0.045 : 0.07)); });
+// پخش ورق: اولین بار (۵ ورق) اول یه «فرفر» (ریفل) ورق‌ها، بعد ورق‌ها یکی‌یکی دور میز پخش می‌شن (نفر به نفر، با پَنِ چپ/راست)؛ هر ورق = «شِیک» + ضربه‌ی نرمِ نشستن روی میز
+const DEAL_PAN = [0, 0.55, 0, -0.55];
+function flick(pan, vol) { noise(0.055, vol, 6400, 0, { to: 2300, q: 1.4, pan }); noise(0.03, vol * 0.7, 1100, 0.035, { q: 0.7, pan }); beep(1900 + Math.random() * 500, 0.012, "square", 0.01, 0, { pan }); }
+def("deal", 500, (n) => {
+  const T = (ms, fn) => setTimeout(() => { if (sndOk()) fn(); }, ms); // زمان‌بندی با تایمر تا سقف همزمانیِ صدا پر نشه
+  let t0 = 0;
+  if (n <= 6) { for (let i = 0; i < 14; i++) T(i * 24, () => noise(0.022, 0.1 + 0.04 * Math.sin(i / 2), 2600 + i * 230, 0, { q: 1.1 })); t0 = 360; T(330, () => thud(140, 70, 0.1, 0.1)); }
+  const step = n > 6 ? 40 : 52, total = n * 4;
+  for (let i = 0; i < total; i++) T(t0 + i * step, () => flick(DEAL_PAN[i % 4], 0.17 + ((i * 7) % 3) * 0.015));
+  T(t0 + total * step + 40, () => thud(165, 80, 0.12, 0.13));
+});
 def("sweep", 150, () => { noise(0.14, 0.1, 1700, 0, { to: 700 }); beep(300, 0.1, "sine", 0.045); });
 def("cut", 250, () => { thud(210, 45, 0.24, 0.45); noise(0.16, 0.4, 2800, 0, { to: 900 }); beep(2000, 0.06, "square", 0.045, 0.01, { to: 900 }); beep(700, 0.11, "square", 0.04, 0.07, { to: 300 }); });
 // ── نوبت و تایمر ──
@@ -785,6 +798,8 @@ function cardEl(c) {
   d.dataset.c = c; d.innerHTML = `<i class="tl">${idx}</i>${mid}<i class="br">${idx}</i>`;
   return d;
 }
+// ظاهر ربات‌ها داخل بازی: هم‌تیمی = 🤖 روی زمینه‌ی آبی، حریف = 👾 روی زمینه‌ی نارنجی (تا از روی عکس بشه فهمید ورق مال یار بوده یا حریف)
+const botLook = (v, i) => teamOf(i) === teamOf(Math.max(v.me, 0)) ? { ch: "🤖", c: "#1f6fd1" } : { ch: "👾", c: "#d4501f" };
 // دسته‌ی دست‌های بُرده‌شده روی میز
 function renderPiles(v, us, them) {
   [["#pileUs", us], ["#pileThem", them]].forEach(([sel, t]) => {
@@ -815,7 +830,7 @@ function renderGame(prev, v) {
     s.className = "seat p" + pos + " " + (teamOf(i) === myT ? "us" : "them") + (v.turn === i && live ? " turn" : "") + (S.pl && S.pl.i === i && Date.now() < S.pl.until ? " played" : "");
     s.dataset.i = i;
     if (!p) continue;
-    const av = $(".av", s); av.style.setProperty("--c", p.bot ? "#58708a" : `hsl(${hue(p.uid)} 55% 42%)`); $(".ch", s).textContent = p.bot ? "🤖" : initial(p.name);
+    const av = $(".av", s); const bl = p.bot ? botLook(v, i) : null; av.style.setProperty("--c", bl ? bl.c : `hsl(${hue(p.uid)} 55% 42%)`); $(".ch", s).textContent = bl ? bl.ch : initial(p.name);
     $(".nm", s).textContent = p.name + (v.me === i ? " (تو)" : "");
     $(".crown", s).style.display = v.hakem === i && v.phase !== "ace" ? "block" : "none";
     const cnt = $(".cnt", s); cnt.innerHTML = pos === 0 || !live ? "" : `<i></i>${fa(p.n)}`;
@@ -842,8 +857,8 @@ function mkPc(x, i, v, anim) {
   const w = el("div", "pc" + (anim ? " in" + relPos(v, x.s) : "") + (x.c[0] === v.trump ? " tr" : ""));
   w.dataset.c = x.c; w.style.setProperty("--dx", `calc(var(--cw) * ${L.dx})`); w.style.setProperty("--dy", `calc(var(--cw) * ${L.dy})`); w.style.setProperty("--r", (L.r + jit) + "deg"); w.style.setProperty("--z", i + 1);
   w.appendChild(cardEl(x.c));
-  const who = el("span", "who", p && p.bot ? "🤖" : esc(initial(p ? p.name : "؟")));
-  who.style.setProperty("--c", p && !p.bot ? `hsl(${hue(p.uid)} 55% 42%)` : "#58708a"); who.style.setProperty("--tc", teamOf(x.s) === teamOf(Math.max(v.me, 0)) ? "var(--us)" : "var(--them)");
+  const bl = p && p.bot ? botLook(v, x.s) : null, who = el("span", "who", bl ? bl.ch : esc(initial(p ? p.name : "؟")));
+  who.style.setProperty("--c", bl ? bl.c : p ? `hsl(${hue(p.uid)} 55% 42%)` : "#58708a"); who.style.setProperty("--tc", teamOf(x.s) === teamOf(Math.max(v.me, 0)) ? "var(--us)" : "var(--them)");
   w.appendChild(who); return w;
 }
 function renderCenter(prev, v) {
